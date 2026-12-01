@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080b12">
+<meta name="description" content="Explore the Three-Body Problem characters as an interactive orbital relationship map, separated by adaptation.">
+<title>Character Orbit Map — Three-Body Explained</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css"><link rel="stylesheet" href="../article.css">
+<style>
+.orbit-intro{max-width:760px;color:var(--muted);font-size:14px;line-height:1.9;margin:18px 0 30px}
+.adaptation-tabs{display:flex;gap:9px;flex-wrap:wrap;margin:26px 0 18px}
+.adaptation-tabs button{border:1px solid var(--line);background:#101722;color:var(--muted);padding:12px 15px;font:10px var(--mono);letter-spacing:.08em;cursor:pointer}
+.adaptation-tabs button[aria-pressed=true]{border-color:var(--red);color:#fff;background:rgba(239,70,63,.12)}
+.orbit-layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px;align-items:stretch}
+.orbit-stage{position:relative;min-height:660px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 48%,rgba(31,49,70,.52),transparent 55%),radial-gradient(ellipse at 50% 50%,#0c1420,#060910 75%);isolation:isolate}
+.orbit-stage:before{content:"";position:absolute;inset:0;opacity:.35;background-image:radial-gradient(1px 1px at 12% 21%,#fff 50%,transparent 100%),radial-gradient(1px 1px at 81% 13%,#fff 50%,transparent 100%),radial-gradient(1px 1px at 67% 72%,#fff 50%,transparent 100%),radial-gradient(1px 1px at 28% 82%,#fff 50%,transparent 100%),radial-gradient(2px 2px at 48% 32%,#fff 50%,transparent 100%),radial-gradient(1px 1px at 91% 54%,#fff 50%,transparent 100%);background-size:280px 230px;z-index:-1}
+.orbit-svg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.orbit-svg ellipse,.orbit-svg path{fill:none;stroke:rgba(183,205,225,.23);stroke-width:1.2;stroke-dasharray:3 8}
+.orbit-svg .orbit-hot{stroke:rgba(239,70,63,.52);stroke-width:1.5;stroke-dasharray:2 6}
+.orbit-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:116px;height:116px;border-radius:50%;display:grid;place-items:center;text-align:center;border:1px solid rgba(239,70,63,.65);background:radial-gradient(circle,#263344,#101722 70%);box-shadow:0 0 50px rgba(239,70,63,.16);font:10px/1.5 var(--mono);letter-spacing:.1em;color:#fff;z-index:2}
+.orbit-center span{display:block;color:var(--red);font-size:8px}
+.orbit-node{position:absolute;z-index:3;transform:translate(-50%,-50%);width:88px;border:0;background:transparent;color:#fff;cursor:pointer;text-align:center;padding:0}
+.orbit-node .portrait{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;margin:0 auto 7px;border:2px solid rgba(211,224,238,.72);background:linear-gradient(145deg,#34465b,#111925);box-shadow:0 0 0 5px rgba(255,255,255,.035);overflow:hidden;font:600 15px var(--display);color:#fff}
+.orbit-node img{width:100%;height:100%;object-fit:cover;display:block}
+.orbit-node .node-name{display:inline-block;max-width:112px;padding:4px 7px;background:rgba(5,9,15,.88);border:1px solid rgba(211,224,238,.18);font:8px/1.35 var(--mono);letter-spacing:.04em;text-transform:uppercase;white-space:normal}
+.orbit-node[aria-pressed=true] .portrait{border-color:var(--red);box-shadow:0 0 0 5px rgba(239,70,63,.17),0 0 28px rgba(239,70,63,.45)}
+.orbit-node[aria-pressed=true] .node-name{border-color:var(--red);color:#fff}
+.orbit-node:hover .portrait{transform:scale(1.07)}
+.orbit-node:focus-visible,.adaptation-tabs button:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+.orbit-detail{border:1px solid var(--line);background:linear-gradient(160deg,#141e2b,#0c111a);padding:18px;display:flex;flex-direction:column;min-height:100%}
+.detail-image{height:210px;background:radial-gradient(ellipse at 50% 20%,#344153,#101722 75%);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;font:42px var(--display);color:#77879a}
+.detail-image img{width:100%;height:100%;object-fit:cover;display:block}
+.detail-kicker{font:9px var(--mono);color:var(--red);letter-spacing:.14em;margin:20px 0 8px}
+.orbit-detail h2{font:600 25px/1.1 var(--display);margin:0 0 12px}
+.orbit-detail p{font-size:12px;line-height:1.8;color:#c0c8d1;margin:0 0 14px}
+.detail-connection{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font:9px/1.7 var(--mono);letter-spacing:.04em;color:var(--muted)}
+.detail-link{display:inline-flex;align-self:flex-start;margin-top:14px;padding:10px 12px;border:1px solid var(--line);font:9px var(--mono);color:#fff}
+.detail-link:hover{border-color:var(--red);color:var(--red)}
+.map-legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font:9px var(--mono);margin:15px 0}
+.map-legend span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:7px}
+.map-note{border-left:2px solid var(--red);background:var(--panel);padding:14px 16px;margin-top:20px;color:var(--muted);font-size:11px;line-height:1.8}
+@media(max-width:850px){.orbit-layout{grid-template-columns:1fr}.orbit-stage{min-height:620px}.orbit-detail{display:grid;grid-template-columns:130px 1fr;gap:0 15px;min-height:0}.detail-image{grid-row:1/5;height:150px}.detail-kicker{margin-top:4px}.orbit-detail h2{font-size:21px}.detail-connection{grid-column:1/-1;margin-top:12px}.detail-link{grid-column:1/-1}}
+@media(max-width:560px){.orbit-stage{min-height:560px}.orbit-node{width:70px}.orbit-node .portrait{width:48px;height:48px}.orbit-node .node-name{font-size:7px;padding:3px 5px}.orbit-center{width:84px;height:84px;font-size:8px}.orbit-detail{grid-template-columns:95px 1fr;padding:12px;gap:0 11px}.detail-image{height:120px}.orbit-detail h2{font-size:18px}.orbit-detail p{font-size:11px}.detail-kicker{font-size:8px}.article-title{font-size:48px}}
+</style></head>
+<body>
+<header class="article-top"><a class="article-brand" href="../../index.html">3<span>•</span> THREE-BODY EXPLAINED</a><nav><a href="../../index.html#universe">UNIVERSE</a><a href="../characters/ye-wenjie.html">CHARACTERS</a><a href="../guides/concepts.html">CONCEPTS</a><a href="../episodes/index.html">EPISODES</a></nav></header>
+<main class="article-wrap">
+<div class="breadcrumb"><a href="../../index.html">ARCHIVE</a> / CHARACTER NETWORK / ORBIT MAP</div>
+<p class="article-kicker">INTERACTIVE CHARACTER NETWORK / 002</p>
+<h1 class="article-title">PEOPLE IN<br><em>ORBIT.</em></h1>
+<p class="orbit-intro">Every major decision pulls other people into its gravity. Explore the characters as a connected system: select an adaptation, then choose any portrait to open its explanation. The lines represent story relationships and shared groups—not literal movement or a claim that every character meets on screen. Each adaptation stays in its own continuity.</p>
+<div class="adaptation-tabs" role="group" aria-label="Choose an adaptation">
+<button type="button" data-adaptation="netflix" aria-pressed="true">NETFLIX · 2024</button>
+<button type="button" data-adaptation="tencent" aria-pressed="false">TENCENT · 2023</button>
+<button type="button" data-adaptation="animation" aria-pressed="false">BILIBILI ANIMATION · 2022</button>
+</div>
+<div class="orbit-layout">
+<section class="orbit-stage" aria-label="Interactive character relationship map">
+<svg class="orbit-svg" viewBox="0 0 900 660" preserveAspectRatio="none" aria-hidden="true">
+<ellipse cx="450" cy="330" rx="365" ry="255"/><ellipse cx="450" cy="330" rx="275" ry="190" transform="rotate(-28 450 330)"/><ellipse cx="450" cy="330" rx="190" ry="295" transform="rotate(35 450 330)"/><path class="orbit-hot" d="M95 330 C205 80 690 80 805 330 S210 580 95 330"/><path d="M150 140 Q450 440 750 140 M150 520 Q450 220 750 520"/>
+</svg>
+<div class="orbit-center">THE STORY<span>CHARACTER<br>GRAVITY</span></div>
+<div id="orbit-nodes"></div>
+</section>
+<aside class="orbit-detail" aria-live="polite" aria-atomic="true">
+<div class="detail-image" id="detail-image">3</div>
+<div class="detail-kicker" id="detail-kicker">SELECTED CHARACTER</div>
+<h2 id="detail-name">Choose a character</h2>
+<p id="detail-copy">Tap any portrait in the orbit map to understand their role, motivations and connections in this adaptation.</p>
+<div class="detail-connection" id="detail-connection">THE MAP IS ADAPTATION-SPECIFIC</div>
+<a class="detail-link" id="detail-link" href="../characters/ye-wenjie.html">OPEN CHARACTER DOSSIER ↗</a>
+</aside>
+</div>
+<div class="map-legend"><span>Selected character</span><span>Orbit lines = narrative connections</span><span>Tap portraits for details</span></div>
+<div class="map-note"><strong>How to read this map:</strong> The orbital design is a visual metaphor for influence and connection. It is not a scientific model of the story. Character links are curated for orientation; use the episode guides for the full sequence of events and spoiler-marked explanations.</div>
+</main>
+<footer class="article-footer"><span>INDEPENDENT FAN ENCYCLOPEDIA · SPOILERS MARKED</span><a href="../../index.html">RETURN TO ARCHIVE ↗</a></footer>
+<script>
+(()=>{
+const datasets={
+netflix:{center:"NETFLIX 2024",nodes:[
+{id:"vera",name:"Vera Ye",initials:"VY",x:50,y:18,link:"../characters/ye-wenjie.html",copy:"Vera is the Oxford scientist whose death becomes one of the first visible signs that something is profoundly wrong with the foundations of science. Her story connects the present-day investigation to the older Red Coast history.",relation:"OXFORD SCIENCE CIRCLE · HER DEATH SETS THE INVESTIGATION IN MOTION",image:"https://static1.srcdn.com/wordpress/wp-content/uploads/2024/03/3-body-problem-vera-ye.jpg"},
+{id:"ye",name:"Ye Wenjie",initials:"YW",x:22,y:36,link:"../characters/ye-wenjie.html",copy:"A former astrophysicist at Red Coast. Her response to a warning from beyond Earth becomes the decisive act behind the first-contact crisis.",relation:"RED COAST · FIRST CONTACT · ETO HISTORY",image:"https://ca-times.brightspotcdn.com/dims4/default/a011b86/2147483647/strip/true/crop/3600x2374%2B0%2B0/resize/1200x791%21/quality/75/?url=https%3A%2F%2Fcalifornia-times-brightspot.s3.amazonaws.com%2F05%2Ff6%2Feb2cf26d4c8c8ed95f108cc87cdf%2F3bp-101-unit-08576rc-jpg-3bp-101-unit-08576rc.jpg"},
+{id:"evans",name:"Mike Evans",initials:"ME",x:16,y:61,link:"#",copy:"A wealthy environmentalist whose relationship with Ye becomes central to the Earth-Trisolaris Organization and its beliefs about humanity.",relation:"ETO · IDEOLOGICAL ALLIANCE",image:""},
+{id:"jin",name:"Jin Cheng",initials:"JC",x:37,y:78,link:"../characters/jin-cheng.html",copy:"A theoretical physicist and member of the Oxford Five. Jin approaches the unfolding crisis through scientific curiosity, loyalty and a willingness to understand the unfamiliar.",relation:"OXFORD FIVE · SCIENTIFIC INVESTIGATION",image:""},
+{id:"auggie",name:"Auggie Salazar",initials:"AS",x:64,y:78,link:"../characters/auggie-salazar.html",copy:"A nanotechnology researcher whose work becomes strategically important. Her response to the crisis is shaped by the human cost of turning science into a weapon.",relation:"OXFORD FIVE · NANOFIBRE RESEARCH",image:""},
+{id:"jack",name:"Jack Rooney",initials:"JR",x:84,y:60,link:"#",copy:"A member of the Oxford Five whose irreverent personality contrasts with the increasingly severe events surrounding the group.",relation:"OXFORD FIVE · FRIEND AND COLLEAGUE",image:""},
+{id:"saul",name:"Saul Durand",initials:"SD",x:82,y:35,link:"#",copy:"An Oxford physicist drawn into the extraordinary events around the group. His importance grows as humanity tries to understand the threat.",relation:"OXFORD FIVE · WALLFACER PROGRAMME",image:""},
+{id:"wade",name:"Thomas Wade",initials:"TW",x:50,y:48,link:"#",copy:"A hard-edged intelligence and security strategist who believes humanity must prepare for the threat with urgency, scale and ruthless practicality.",relation:"STRATEGIC RESPONSE · PROJECT LEADERSHIP",image:""},
+{id:"da-shi",name:"Da Shi",initials:"DS",x:36,y:34,link:"../characters/da-shi.html",copy:"A pragmatic investigator who sees through social performance and focuses on what people actually do. He helps connect apparently isolated deaths and anomalies.",relation:"INVESTIGATION · WORKS WITH WADE",image:""}
+]},
+tencent:{center:"TENCENT 2023",nodes:[
+{id:"wang",name:"Wang Miao",initials:"WM",x:50,y:20,link:"../characters/wang-miao.html",copy:"A nanomaterials researcher pulled into a mystery involving scientists, strange countdowns and the apparent collapse of scientific consistency.",relation:"CENTRAL VIEWPOINT · SCIENCE INVESTIGATION",image:""},
+{id:"shi",name:"Shi Qiang",initials:"SQ",x:25,y:39,link:"../characters/shi-qiang.html",copy:"A police investigator with a blunt, practical style. He recruits Wang Miao into the investigation and offers a grounded counterweight to the scientists' uncertainty.",relation:"INVESTIGATION PARTNERS · POLICE",image:""},
+{id:"ye-t",name:"Ye Wenjie",initials:"YW",x:75,y:39,link:"../characters/ye-wenjie.html",copy:"A former astrophysicist whose past at Red Coast holds the key to the present crisis. Tencent's portrayal belongs to a separate continuity from Netflix's.",relation:"RED COAST · FIRST CONTACT",image:""},
+{id:"yang",name:"Yang Dong",initials:"YD",x:18,y:68,link:"#",copy:"Ye Wenjie's daughter. Her death is among the events that draw attention to the unexplained pattern of scientists dying or losing faith in their work.",relation:"FAMILY · SCIENTIFIC COMMUNITY",image:""},
+{id:"shen",name:"Shen Yufei",initials:"SY",x:50,y:79,link:"#",copy:"A physicist connected to the Science Boundary and the investigation into the strange countdown affecting researchers.",relation:"SCIENCE BOUNDARY · ETO CONNECTIONS",image:""},
+{id:"pan",name:"Pan Han",initials:"PH",x:82,y:68,link:"#",copy:"An environmental activist whose views and affiliations reveal the ideological divisions inside the human response to the Trisolaran signal.",relation:"ETO · IDEOLOGICAL CONFLICT",image:""},
+{id:"chang",name:"Chang Weisi",initials:"CW",x:75,y:18,link:"#",copy:"A senior military figure involved in coordinating the investigation and response to the emerging threat.",relation:"MILITARY · INVESTIGATION",image:""}
+]},
+animation:{center:"BILIBILI 2022",nodes:[
+{id:"luoji",name:"Luo Ji",initials:"LJ",x:50,y:18,link:"#",copy:"An astronomer and sociologist whose unusual way of thinking becomes crucial to humanity's long-term strategy in the Dark Forest era.",relation:"WALLFACER · DARK FOREST STRATEGY",image:""},
+{id:"shi-a",name:"Shi Qiang",initials:"SQ",x:22,y:38,link:"#",copy:"A practical security officer who helps guide and protect key people through the political and existential dangers of the crisis.",relation:"SECURITY · HUMAN SURVIVAL",image:""},
+{id:"zhang",name:"Zhang Beihai",initials:"ZB",x:78,y:38,link:"#",copy:"A naval officer whose strategic outlook is shaped by a severe assessment of humanity's chances in a future conflict.",relation:"SPACE FORCE · STRATEGIC FORESIGHT",image:""},
+{id:"cheng",name:"Cheng Xin",initials:"CX",x:20,y:70,link:"#",copy:"A central figure in the later story whose choices raise difficult questions about compassion, responsibility and survival.",relation:"LATER ERA · HUMANITY'S CHOICES",image:""},
+{id:"yun",name:"Yun Tianming",initials:"YT",x:50,y:80,link:"#",copy:"A man whose fate becomes entangled with humanity's attempt to communicate and survive across the immense distance between stars.",relation:"INTERSTELLAR COMMUNICATION",image:""},
+{id:"trisol",name:"Trisolaran Fleet",initials:"TF",x:80,y:70,link:"#",copy:"The approaching fleet represents the strategic and technological imbalance between Earth and the Trisolaran civilisation.",relation:"EXTERNAL THREAT · INTERSTELLAR ARRIVAL",image:""}
+]}
+};
+const nodes=document.getElementById("orbit-nodes"),tabs=[...document.querySelectorAll("[data-adaptation]")];
+const detail={image:document.getElementById("detail-image"),kicker:document.getElementById("detail-kicker"),name:document.getElementById("detail-name"),copy:document.getElementById("detail-copy"),connection:document.getElementById("detail-connection"),link:document.getElementById("detail-link")};
+let active="netflix",selected=null;
+function show(node){
+ selected=node.id;
+ nodes.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.id===selected)));
+ detail.image.innerHTML=node.image?'<img src="'+node.image+'" alt="'+node.name+'" onerror="this.remove();this.parentElement.textContent=\''+node.initials+'\'">':node.initials;
+ detail.kicker.textContent=active==="netflix"?"NETFLIX · 2024":active==="tencent"?"TENCENT · 2023":"BILIBILI ANIMATION · 2022";
+ detail.name.textContent=node.name;detail.copy.textContent=node.copy;detail.connection.textContent=node.relation;
+ if(node.link!=="#"){detail.link.href=node.link;detail.link.style.display="inline-flex";}else{detail.link.style.display="none";}
+}
+function render(key){
+ active=key;const data=datasets[key];nodes.innerHTML="";document.querySelector(".orbit-center").innerHTML=data.center+'<span>CHARACTER<br>GRAVITY</span>';
+ tabs.forEach(t=>t.setAttribute("aria-pressed",String(t.dataset.adaptation===key)));
+ data.nodes.forEach(n=>{const b=document.createElement("button");b.type="button";b.className="orbit-node";b.style.left=n.x+"%";b.style.top=n.y+"%";b.dataset.id=n.id;b.setAttribute("aria-pressed","false");b.setAttribute("aria-label","Explore "+n.name);const p=document.createElement("span");p.className="portrait";if(n.image){const im=document.createElement("img");im.src=n.image;im.alt="";im.loading="lazy";im.onerror=()=>{p.textContent=n.initials;};p.appendChild(im);}else p.textContent=n.initials;const label=document.createElement("span");label.className="node-name";label.textContent=n.name;b.append(p,label);b.addEventListener("click",()=>show(n));nodes.appendChild(b);});
+ show(data.nodes[0]);
+}
+tabs.forEach(t=>t.addEventListener("click",()=>render(t.dataset.adaptation)));
+render("netflix");
+})();
+</script></body></html>
