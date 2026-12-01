@@ -86,8 +86,8 @@ netflix:{center:"NETFLIX 2024",nodes:[
 {id:"auggie",name:"Auggie Salazar",initials:"AS",x:64,y:78,link:"../characters/auggie-salazar.html",image:"../../assets/characters/netflix-auggie-salazar.jpg",source:"GamesRadar+ · Eiza González as Auggie",copy:"A nanotechnology researcher whose work becomes strategically important. Her response to the crisis is shaped by the human cost of turning science into a weapon.",relation:"OXFORD FIVE · NANOFIBRE RESEARCH"},
 {id:"jack",name:"Jack Rooney",initials:"JR",x:84,y:60,link:"#",copy:"A member of the Oxford Five whose irreverent personality contrasts with the increasingly severe events surrounding the group.",relation:"OXFORD FIVE · FRIEND AND COLLEAGUE",image:"../../assets/characters/netflix-jack-rooney.jpg"},
 {id:"saul",name:"Saul Durand",initials:"SD",x:82,y:35,link:"#",copy:"An Oxford physicist drawn into the extraordinary events around the group. His importance grows as humanity tries to understand the threat.",relation:"OXFORD FIVE · WALLFACER PROGRAMME",image:"../../assets/characters/netflix-saul-durand.jpg"},
-{id:"wade",name:"Thomas Wade",initials:"TW",x:50,y:48,link:"#",copy:"A hard-edged intelligence and security strategist who believes humanity must prepare for the threat with urgency, scale and ruthless practicality.",relation:"STRATEGIC RESPONSE · PROJECT LEADERSHIP",image:"../../assets/characters/netflix-thomas-wade.jpg"},
-{id:"da-shi",name:"Da Shi",initials:"DS",x:36,y:34,link:"../characters/da-shi.html",image:"../../assets/characters/netflix-da-shi.jpg",source:"Tom's Guide · Liam Cunningham as Thomas Wade",copy:"A pragmatic investigator who sees through social performance and focuses on what people actually do. He helps connect apparently isolated deaths and anomalies.",relation:"INVESTIGATION · WORKS WITH WADE"}
+{id:"wade",name:"Thomas Wade",initials:"TW",x:50,y:48,link:"#",image:"../../assets/characters/netflix-thomas-wade.jpg",source:"Tom's Guide · Liam Cunningham as Thomas Wade",copy:"A hard-edged intelligence and security strategist who believes humanity must prepare for the threat with urgency, scale and ruthless practicality.",relation:"STRATEGIC RESPONSE · PROJECT LEADERSHIP",image:"../../assets/characters/netflix-thomas-wade.jpg"},
+{id:"da-shi",name:"Da Shi",initials:"DS",x:36,y:34,link:"../characters/da-shi.html",image:"../../assets/characters/netflix-da-shi.jpg",source:"Netflix Tudum · Benedict Wong as Da Shi",copy:"A pragmatic investigator who sees through social performance and focuses on what people actually do. He helps connect apparently isolated deaths and anomalies.",relation:"INVESTIGATION · WORKS WITH WADE"}
 ]},
 tencent:{center:"TENCENT 2023",nodes:[
 {id:"wang",name:"Wang Miao",initials:"WM",x:50,y:20,link:"../characters/wang-miao.html",image:"../../assets/characters/tencent-wang-miao.jpg",source:"ifeng · Zhang Luyi as Wang Miao",copy:"A nanomaterials researcher pulled into a mystery involving scientists, strange countdowns and the apparent collapse of scientific consistency.",relation:"CENTRAL VIEWPOINT · SCIENCE INVESTIGATION"},
@@ -109,9 +109,9 @@ animation:{center:"BILIBILI 2022",nodes:[
 };
 
 datasets.netflix.nodes.push(
-{id:"will",name:"Will Downing",initials:"WD",link:"#",image:"../../assets/characters/netflix-will-downing.jpg",source:"Moegirl · Zhang Junning as Pan Han",copy:"Oxford Five member and physics teacher. His illness and his feelings for Jin lead him to volunteer for the Staircase Project.",relation:"OXFORD FIVE · STAIRCASE PROJECT"},
-{id:"raj",name:"Raj Varma",initials:"RV",link:"#",image:"../../assets/characters/netflix-raj-varma.jpg",copy:"A naval officer and Jin's partner, placed inside humanity's military response.",relation:"NAVY · JIN'S PARTNER"},
-{id:"tatiana",name:"Tatiana Haas",initials:"TH",link:"#",image:"../../assets/characters/netflix-tatiana-haas.jpg",source:"Tatler Asia · Saamer Usmani as Raj Varma",copy:"Raised within Mike Evans' organisation, Tatiana is a committed ETO operative.",relation:"ETO · FIELD OPERATIVE"},
+{id:"will",name:"Will Downing",initials:"WD",link:"#",image:"../../assets/characters/netflix-will-downing.jpg",source:"TechTudo · Alex Sharp as Will Downing",copy:"Oxford Five member and physics teacher. His illness and his feelings for Jin lead him to volunteer for the Staircase Project.",relation:"OXFORD FIVE · STAIRCASE PROJECT"},
+{id:"raj",name:"Raj Varma",initials:"RV",link:"#",image:"../../assets/characters/netflix-raj-varma.jpg",source:"Tatler Asia · Saamer Usmani as Raj Varma",copy:"A naval officer and Jin's partner, placed inside humanity's military response.",relation:"NAVY · JIN'S PARTNER"},
+{id:"tatiana",name:"Tatiana Haas",initials:"TH",link:"#",image:"../../assets/characters/netflix-tatiana-haas.jpg",source:"TechTudo · Marlo Kelly as Tatiana Haas",copy:"Raised within Mike Evans' organisation, Tatiana is a committed ETO operative.",relation:"ETO · FIELD OPERATIVE"},
 {id:"sophon",name:"Sophon",initials:"SP",link:"#",image:"../../assets/characters/netflix-sophon.jpg",source:"Capital FM · Sea Shimooka as Sophon",copy:"A human-like avatar inside the VR game, used as an interface for the Trisolaran message.",relation:"VR GAME · TRISOLARAN INTERFACE"},
 {id:"follower",name:"Follower",initials:"FO",link:"#",image:"",copy:"A young guide encountered by Jin inside the VR simulation.",relation:"VR GAME · SIMULATION GUIDE"},
 {id:"ye-zhetai",name:"Ye Zhetai",initials:"YZ",link:"#",image:"",copy:"Ye Wenjie's father, a physicist persecuted during the Cultural Revolution.",relation:"CULTURAL REVOLUTION · FAMILY"},
@@ -157,6 +157,7 @@ datasets.animation.nodes.push(
 );
 
 const nodes=document.getElementById("orbit-nodes"),tabs=[...document.querySelectorAll("[data-adaptation]")];
+const status=document.createElement("p");status.id="orbit-status";status.className="map-legend";status.setAttribute("aria-live","polite");document.querySelector(".adaptation-tabs").after(status);
 const detail={image:document.getElementById("detail-image"),kicker:document.getElementById("detail-kicker"),name:document.getElementById("detail-name"),copy:document.getElementById("detail-copy"),connection:document.getElementById("detail-connection"),credit:document.getElementById("photo-credit"),link:document.getElementById("detail-link")};
 let active="netflix",selected=null;
 function show(node){
@@ -168,12 +169,13 @@ function show(node){
  if(node.link!=="#"){detail.link.href=node.link;detail.link.style.display="inline-flex";}else{detail.link.style.display="none";}
 }
 function render(key){
- active=key;const data=datasets[key];nodes.innerHTML="";document.querySelector(".orbit-center").innerHTML=data.center+'<span>CHARACTER<br>GRAVITY</span>';
+ if(!datasets[key])return;
+ active=key;const data=datasets[key];nodes.innerHTML="";status.textContent=data.center+" · "+data.nodes.length+" FEATURED ENTRIES · "+data.nodes.filter(n=>n.image).length+" WITH PORTRAITS";document.querySelector(".orbit-center").innerHTML=data.center+'<span>CHARACTER<br>GRAVITY</span>';
  tabs.forEach(t=>t.setAttribute("aria-pressed",String(t.dataset.adaptation===key)));
  data.nodes.forEach((n,i)=>{const b=document.createElement("button");b.type="button";b.className="orbit-node";const count=data.nodes.length;const ring=i<12?0:1;const ringIndex=ring===0?i:i-12;const ringCount=ring===0?Math.min(12,count):count-12;const angle=(-Math.PI/2)+(2*Math.PI*ringIndex/ringCount);const rx=ring===0?39:23,ry=ring===0?40:25;b.style.left=(50+Math.cos(angle)*rx)+"%";b.style.top=(50+Math.sin(angle)*ry)+"%";b.dataset.id=n.id;b.setAttribute("aria-pressed","false");b.setAttribute("aria-label","Explore "+n.name);const p=document.createElement("span");p.className="portrait";const initials=document.createElement("span");initials.textContent=n.initials;initials.style.position="relative";initials.style.zIndex="1";p.appendChild(initials);if(n.image){const im=document.createElement("img");im.src=n.image;im.alt=n.name+" portrait";im.loading="eager";im.referrerPolicy="no-referrer";im.decoding="async";im.onerror=()=>{im.remove();};p.appendChild(im);}const label=document.createElement("span");label.className="node-name";label.textContent=n.name;b.append(p,label);b.addEventListener("click",()=>show(n));nodes.appendChild(b);});
  show(data.nodes[0]);
 }
-tabs.forEach(t=>t.addEventListener("click",()=>render(t.dataset.adaptation)));
+tabs.forEach(t=>{t.addEventListener("click",()=>render(t.dataset.adaptation));t.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();render(t.dataset.adaptation);}});});
 render("netflix");
 })();
 </script></body></html>
