@@ -23,3 +23,7 @@ Editorial reference images for the Three-Body Problem fan archive. Images remain
 - **Pan Han** — Tencent 2023: Moegirl; [original image](https://storage.moegirl.org.cn/moegirl/commons/0/07/%E6%BD%98%E5%AF%92%E7%94%B5%E8%A7%86%E5%89%A71.jpg%21/fw/800/watermark/url/L21vZWdpcmwvd2F0ZXJtYXJrLnBuZw%3D%3D/align/southeast/margin/10x10/opacity/50?v=20230204172951). Status: Downloaded.
 - **Young Ye Wenjie** — Tencent 2023: People's Political Consultative Daily; [original image](https://www.rmzxw.com.cn/upload/resources/image/2023/02/27/2764289.jpg). Status: Downloaded.
 - **Shi Qiang** — Bilibili Animation 2022: China Writers Association; [original image](https://www.chinawriter.com.cn/NMediaFile/2022/1208/MAIN202212081458000223419827177.jpg). Status: Downloaded.
+- **Luo Ji** — Bilibili Animation 2022: iNews · Bilibili animation character still; [original image](https://p1-tt.byteimg.com/origin/tos-cn-i-qvj2lq49k0/27fa7504754c4323bb8a9ba9feaf8f5f.jpg). Status: Downloaded.
+- **Ding Yi** — Bilibili Animation 2022: Bilibili official promotional still; [original image](https://i0.hdslb.com/bfs/archive/5720cd763f2ab27c455bee1b697e40bc89770089.png). Status: Downloaded.
+- **Bill Hines** — Bilibili Animation 2022: Moegirl · animation character poster; [original image](https://moegirl.uk/images/e/e5/%E6%AF%94%E5%B0%94%E6%B5%B7%E6%8A%A5.jpg). Status: Not downloaded (source blocked/unavailable).
+- **Zhang Beihai** — Bilibili Animation 2022: Bilibili TV still; [original image](https://pic.bstarstatic.com/ugc/585bc0ca0ddd0642d8ba281b8326d1de.jpg). Status: Downloaded.
