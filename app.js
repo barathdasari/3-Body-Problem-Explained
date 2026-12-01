@@ -155,3 +155,36 @@ document.querySelectorAll("img").forEach(img => {
     img.alt = img.alt + " — image could not load; see the credited source link where provided.";
   });
 });
+
+
+// Adaptation selector: only show characters from the selected screen continuity.
+const sourceDescriptions = {
+  netflix: ["NETFLIX · 2024", "An eight-episode international live-action adaptation centred on the Oxford Five. Character functions from the novels are redistributed across a contemporary ensemble."],
+  tencent: ["TENCENT · 2023", "A 30-episode Chinese-language live-action adaptation that follows Wang Miao, Shi Qiang and Ye Wenjie through a slower investigative structure."],
+  animation: ["BILIBILI · 2022", "A 15-episode animated adaptation based on The Dark Forest, moving the focus to Luo Ji and the Wallfacer era. Its character gallery is being built from animation-specific artwork."]
+};
+const sourceButtons = document.querySelectorAll(".source-choice");
+const characterCards = document.querySelectorAll("#character-grid [data-source]");
+const sourceIntro = document.querySelector("#source-intro");
+function selectSource(source) {
+  sourceButtons.forEach(button => {
+    const active = button.dataset.source === source;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+  characterCards.forEach(card => {
+    const show = card.dataset.source === source;
+    card.hidden = !show;
+    card.classList.toggle("is-visible", show && card.classList.contains("source-empty"));
+  });
+  if (sourceIntro && sourceDescriptions[source]) {
+    sourceIntro.replaceChildren();
+    const heading = document.createElement("strong");
+    heading.textContent = sourceDescriptions[source][0];
+    const copy = document.createElement("p");
+    copy.textContent = sourceDescriptions[source][1];
+    sourceIntro.append(heading, copy);
+  }
+}
+sourceButtons.forEach(button => button.addEventListener("click", () => selectSource(button.dataset.source)));
+if (sourceButtons.length) selectSource("netflix");
