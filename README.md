@@ -12,7 +12,8 @@ https://barathdasari.github.io/3-Body-Problem-Explained/
 
 - Cinematic landing page and responsive navigation
 - Adaptation gallery for Netflix (2024), Tencent (2023) and Chinese animation
-- Character dossier previews
+- Adaptation-labelled character dossiers for key Netflix and Tencent characters
+- Archive search covering lore, adaptations and character entries
 - Lore explainers: Dark Forest, Sophons, three-body problem and Wallfacer Project
 - High-level timeline and adaptation-specific field guides
 - Client-side archive search
@@ -38,6 +39,8 @@ Current image sources:
 - Additional Netflix character artwork: [KinoNews](https://www.kinonews.ru/poster233946/)
 
 External image hosts may change their URLs or access policies. Replace these with locally hosted, licensed assets for a more robust public release.
+
+Character references are based on official adaptation materials, including [Netflix Tudum’s cast guide](https://www.netflix.com/tudum/articles/3-body-problem-cast-guide) and [Tencent Video’s official series synopsis](https://www.youtube.com/watch?v=EmXwuRkJ5DI). The dossiers are concise editorial summaries, not reproductions of dialogue or scripts.
 
 ## Editorial note
 
