@@ -25,5 +25,4 @@ Editorial reference images for the Three-Body Problem fan archive. Images remain
 - **Shi Qiang** — Bilibili Animation 2022: China Writers Association; [original image](https://www.chinawriter.com.cn/NMediaFile/2022/1208/MAIN202212081458000223419827177.jpg). Status: Downloaded.
 - **Luo Ji** — Bilibili Animation 2022: iNews · Bilibili animation character still; [original image](https://p1-tt.byteimg.com/origin/tos-cn-i-qvj2lq49k0/27fa7504754c4323bb8a9ba9feaf8f5f.jpg). Status: Downloaded.
 - **Ding Yi** — Bilibili Animation 2022: Bilibili official promotional still; [original image](https://i0.hdslb.com/bfs/archive/5720cd763f2ab27c455bee1b697e40bc89770089.png). Status: Downloaded.
-- **Bill Hines** — Bilibili Animation 2022: Moegirl · animation character poster; [original image](https://moegirl.uk/images/e/e5/%E6%AF%94%E5%B0%94%E6%B5%B7%E6%8A%A5.jpg). Status: Not downloaded (source blocked/unavailable).
 - **Zhang Beihai** — Bilibili Animation 2022: Bilibili TV still; [original image](https://pic.bstarstatic.com/ugc/585bc0ca0ddd0642d8ba281b8326d1de.jpg). Status: Downloaded.
