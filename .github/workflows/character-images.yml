@@ -4,6 +4,7 @@ on:
     branches:
       - fix/local-character-image-library
       - fix/complete-character-portraits
+      - fix/final-orbit-map
     paths:
       - 'assets/characters/manifest.json'
       - 'scripts/download-character-images.py'
