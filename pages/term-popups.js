@@ -29,6 +29,7 @@
   dialog.className = "term-dialog";
   dialog.innerHTML = '<button class="term-close" type="button" aria-label="Close explanation">×</button><p class="term-tag"></p><h2></h2><div class="term-body"></div><section><h3>THE REAL SCIENCE</h3><p data-part="science"></p></section><section><h3>WHAT THE STORY INVENTS</h3><p data-part="fiction"></p></section><section><h3>WHY IT MATTERS</h3><p data-part="why"></p></section><p class="term-foot">EXPLANATION PANEL · CLOSE TO RETURN TO WHERE YOU WERE</p>';
   document.body.append(dialog);
+  document.querySelectorAll('img').forEach(img => img.addEventListener('error', () => { if (img.dataset.fallbackShown) return; img.dataset.fallbackShown = 'true'; const fallback = document.createElement('span'); fallback.className = 'image-fallback'; fallback.textContent = 'Image temporarily unavailable — open the credited source'; img.insertAdjacentElement('afterend', fallback); }));
   const close = () => dialog.close();
   dialog.querySelector(".term-close").addEventListener("click", close);
   dialog.addEventListener("click", event => { if (event.target === dialog) close(); });
