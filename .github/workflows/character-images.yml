@@ -29,6 +29,7 @@ jobs:
           git add assets/characters
           if ! git diff --cached --quiet; then
             git commit -m "Add locally hosted character image assets"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
             git push
           else
             echo "No new local image files to commit"
