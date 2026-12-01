@@ -81,3 +81,5 @@ The site keeps the Netflix, Tencent and animated adaptations as separate continu
 - Concept links open contextual overlay explanations rather than navigating away or jumping down the page. Popups distinguish established science, fictional extrapolation and why the concept matters to the story.
 - Shared popup explanations cover the three-body problem, gravity, chaos, orbital stability, Alpha Centauri, Sophons, quantum entanglement, the speed of light, particle accelerators, nanofibres, radio astronomy, the Fermi paradox, Dark Forest theory, Wallfacers, Red Coast, ETO, the Staircase Project and related concepts.
 
+
+- [Bilibili animation character archive](pages/characters/animation.html): separate featured profiles for Luo Ji, Shi Qiang, Zhuang Yan and Ye Wenjie, with adaptation-specific artwork and publisher credits.
