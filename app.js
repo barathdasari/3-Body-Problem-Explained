@@ -88,6 +88,9 @@ const searchIndex = [
   ["Netflix Season 1 explained","Full plot, science, concepts and character motivations for all eight episodes.","./pages/guides/netflix-season-1-explained.html"],
   ["Concept glossary","Plain-language explanations of the science, technology and strategy.","./pages/guides/concepts.html"],
   ["Tencent episode guide","Thirty numbered episodes.","./pages/episodes/tencent-season-1.html"],
+  ["Tencent Three-Body explained","All 30 episodes with plot logic, character motivations and science context.","./pages/guides/tencent-season-1-explained.html"],
+  ["Bilibili animation explained","All 15 episodes covering the Wallfacer era and The Dark Forest.","./pages/guides/animation-season-1.html"],
+  ["Bilibili animation characters","Adaptation-specific profiles for Luo Ji, Shi Qiang and other animated characters.","./pages/characters/animation.html"],
   ["Episode guides","Browse adaptation-specific episode guides.","./pages/episodes/index.html"],
   ["Timeline","A high-level chronology of the story.","#timeline"],
   ...Object.entries(profiles).map(([name, profile]) => [name, profile.meta + " " + profile.copy, characterPageRoutes[name] ? "./pages/characters/" + characterPageRoutes[name] + ".html" : "#characters"])
