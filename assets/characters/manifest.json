@@ -138,5 +138,40 @@
     "character": "Young Ye Wenjie",
     "adaptation": "Tencent 2023",
     "credit": "People's Political Consultative Daily"
+  },
+  {
+    "file": "animation-luo-ji.jpg",
+    "url": "https://i1.hdslb.com/bfs/archive/6fecb953eed2ce633880f52df5ff3bcc6f9de98d.jpg",
+    "character": "Luo Ji",
+    "adaptation": "Bilibili Animation 2022",
+    "credit": "Bilibili CDN character still (Luo Ji)"
+  },
+  {
+    "file": "animation-shi-qiang.jpg",
+    "url": "https://www.chinawriter.com.cn/NMediaFile/2022/1208/MAIN202212081458000223419827177.jpg",
+    "character": "Shi Qiang",
+    "adaptation": "Bilibili Animation 2022",
+    "credit": "China Writers Association"
+  },
+  {
+    "file": "animation-ding-yi.jpg",
+    "url": "https://i0.hdslb.com/bfs/archive/5720cd763f2ab27c455bee1b697e40bc89770089.png",
+    "character": "Ding Yi",
+    "adaptation": "Bilibili Animation 2022",
+    "credit": "Bilibili official promotional still"
+  },
+  {
+    "file": "animation-bill-hines.jpg",
+    "url": "https://moegirl.uk/images/e/e5/%E6%AF%94%E5%B0%94%E6%B5%B7%E6%8A%A5.jpg",
+    "character": "Bill Hines",
+    "adaptation": "Bilibili Animation 2022",
+    "credit": "Moegirl · official animation poster artwork"
+  },
+  {
+    "file": "animation-zhang-beihai.jpg",
+    "url": "https://pic.bstarstatic.com/ugc/585bc0ca0ddd0642d8ba281b8326d1de.jpg",
+    "character": "Zhang Beihai",
+    "adaptation": "Bilibili Animation 2022",
+    "credit": "Bilibili TV still"
   }
 ]
