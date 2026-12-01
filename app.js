@@ -74,6 +74,8 @@ const profiles = {
   }
 };
 
+const characterPageRoutes = {"Ye Wenjie":"ye-wenjie","Wang Miao":"wang-miao","Shi Qiang":"shi-qiang","Jin Cheng":"jin-cheng","Auggie Salazar":"auggie-salazar","Da Shi":"da-shi"};
+
 const searchIndex = [
   ["The Dark Forest","A fictional theory of cosmic sociology and strategic silence.","#article-dark-forest"],
   ["Sophons","Advanced fictional particles used for surveillance and interference.","#article-sophon"],
@@ -86,7 +88,7 @@ const searchIndex = [
   ["Tencent episode guide","Thirty numbered episodes.","./pages/episodes/tencent-season-1.html"],
   ["Episode guides","Browse adaptation-specific episode guides.","./pages/episodes/index.html"],
   ["Timeline","A high-level chronology of the story.","#timeline"],
-  ...Object.entries(profiles).map(([name, profile]) => [name, profile.meta + " " + profile.copy, "./pages/characters/" + name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/-$/,"") + ".html"])
+  ...Object.entries(profiles).map(([name, profile]) => [name, profile.meta + " " + profile.copy, characterPageRoutes[name] ? "./pages/characters/" + characterPageRoutes[name] + ".html" : "#characters"])
 ];
 
 const searchDialog = document.querySelector("#search-dialog");
