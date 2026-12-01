@@ -1,0 +1,44 @@
+# Three-Body Explained
+
+A cinematic, responsive fan encyclopedia for the screen adaptations of Liu Cixin's *The Three-Body Problem*. Built as a lightweight static site for GitHub Pages.
+
+## Live site
+
+After enabling GitHub Pages with **GitHub Actions** as the build and deployment source, the site will be published at:
+
+https://barathdasari.github.io/3-Body-Problem-Explained/
+
+## Included in this first release
+
+- Cinematic landing page and responsive navigation
+- Adaptation gallery for Netflix (2024), Tencent (2023) and Chinese animation
+- Character dossier previews
+- Lore explainers: Dark Forest, Sophons, three-body problem and Wallfacer Project
+- High-level timeline and adaptation-specific field guides
+- Client-side archive search
+- GitHub Actions deployment workflow
+
+## Deploy
+
+1. Open **Settings → Pages** in this repository.
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+3. The workflow in `.github/workflows/deploy.yml` deploys the site on every push to `main`.
+4. Check **Actions** for the deployment result.
+
+No build step or package installation is required; this is a static HTML/CSS/JavaScript site.
+
+## Image credits and rights
+
+Promotional images are embedded from their source hosts for editorial identification. Rights remain with their respective copyright holders and distributors. This independent fan project is not affiliated with Netflix, Tencent, Cixin Liu, or any production company. If you own rights to an image and want it removed, please open an issue.
+
+Current image sources:
+- Netflix key art: [GQ Taiwan](https://www.gq.com.tw/article/三體-3體-netflix-原著作者-劉慈欣)
+- Tencent *Three-Body* promotional artwork: [AlphaCode / PR Times](https://prtimes.jp/main/html/rd/p/000000086.000033753.html)
+- Animation poster: [TMDB](https://www.themoviedb.org/tv/97113/images/posters)
+- Additional Netflix character artwork: [KinoNews](https://www.kinonews.ru/poster233946/)
+
+External image hosts may change their URLs or access policies. Replace these with locally hosted, licensed assets for a more robust public release.
+
+## Editorial note
+
+This project distinguishes screen adaptations instead of merging their casts, timelines or story details. Explanations are original summaries, not reproductions of scripts or books. Spoiler-sensitive deep dives should be labelled by adaptation and episode.
