@@ -72,3 +72,12 @@ The site keeps the Netflix, Tencent and animated adaptations as separate continu
 - [Concept glossary](pages/guides/concepts.html): plain-language definitions for the three-body problem, San-Ti, Sophons, Red Coast, Fermi paradox, ETO, Dark Forest, Wallfacers, Staircase Project, nanofibres, accelerators and related terms.
 - Character dossiers now include source-credited adaptation stills, with separate Netflix and Tencent images for Ye Wenjie.
 - Tencent's 30 numbered episode links open the official WeTV series listing. Individual episode summaries are not fabricated where reliable public synopses are unavailable.
+
+
+## Viewer-first experience
+- [Story primer](pages/guides/story-primer.html): a narrative introduction to the first-contact decision, the Trisolaran survival crisis, the threat to Earth and the different story arcs covered by each adaptation.
+- The homepage character archive has Netflix, Tencent and Bilibili Animation filters. Character portraits are adaptation-specific; animation artwork links back to its publishing sources. Characters without a verified portrait are not represented with a still from another continuity.
+- [Concept glossary](pages/guides/concepts.html) now includes a deeper physics chapter: Newtonian gravity, coupled equations, two-body versus three-body motion, numerical integration, deterministic chaos, Lyapunov sensitivity and orbital stability.
+- Concept links open contextual overlay explanations rather than navigating away or jumping down the page. Popups distinguish established science, fictional extrapolation and why the concept matters to the story.
+- Shared popup explanations cover the three-body problem, gravity, chaos, orbital stability, Alpha Centauri, Sophons, quantum entanglement, the speed of light, particle accelerators, nanofibres, radio astronomy, the Fermi paradox, Dark Forest theory, Wallfacers, Red Coast, ETO, the Staircase Project and related concepts.
+
