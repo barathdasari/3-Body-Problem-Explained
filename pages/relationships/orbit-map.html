@@ -99,9 +99,9 @@ tencent:{center:"TENCENT 2023",nodes:[
 {id:"chang",name:"Chang Weisi",initials:"CW",x:75,y:18,link:"#",copy:"A senior military figure involved in coordinating the investigation and response to the emerging threat.",relation:"MILITARY · INVESTIGATION",image:"../../assets/characters/tencent-chang-weisi.jpg"}
 ]},
 animation:{center:"BILIBILI 2022",nodes:[
-{id:"luoji",name:"Luo Ji",initials:"LJ",x:50,y:18,link:"#",image:"../../assets/characters/animation-luo-ji.jpg",source:"Bilibili CDN character still",copy:"An astronomer and sociologist whose unusual way of thinking becomes crucial to humanity's long-term strategy in the Dark Forest era.",relation:"WALLFACER · DARK FOREST STRATEGY",image:""},
+{id:"luoji",name:"Luo Ji",initials:"LJ",x:50,y:18,link:"#",copy:"An astronomer and sociologist whose unusual way of thinking becomes crucial to humanity's long-term strategy in the Dark Forest era.",relation:"WALLFACER · DARK FOREST STRATEGY",image:""},
 {id:"shi-a",name:"Shi Qiang",initials:"SQ",x:22,y:38,link:"#",image:"../../assets/characters/animation-shi-qiang.jpg",source:"China Writers Association · Bilibili animation promotional still",copy:"A practical security officer who helps guide and protect key people through the political and existential dangers of the crisis.",relation:"SECURITY · HUMAN SURVIVAL",image:""},
-{id:"zhang",name:"Zhang Beihai",initials:"ZB",x:78,y:38,link:"#",image:"../../assets/characters/animation-zhang-beihai.jpg",source:"Bilibili TV still",copy:"A naval officer whose strategic outlook is shaped by a severe assessment of humanity's chances in a future conflict.",relation:"SPACE FORCE · STRATEGIC FORESIGHT",image:""},
+{id:"zhang",name:"Zhang Beihai",initials:"ZB",x:78,y:38,link:"#",copy:"A naval officer whose strategic outlook is shaped by a severe assessment of humanity's chances in a future conflict.",relation:"SPACE FORCE · STRATEGIC FORESIGHT",image:""},
 {id:"cheng",name:"Cheng Xin",initials:"CX",x:20,y:70,link:"#",copy:"A central figure in the later story whose choices raise difficult questions about compassion, responsibility and survival.",relation:"LATER ERA · HUMANITY'S CHOICES",image:""},
 {id:"yun",name:"Yun Tianming",initials:"YT",x:50,y:80,link:"#",copy:"A man whose fate becomes entangled with humanity's attempt to communicate and survive across the immense distance between stars.",relation:"INTERSTELLAR COMMUNICATION",image:""},
 {id:"trisol",name:"Trisolaran Fleet",initials:"TF",x:80,y:70,link:"#",copy:"The approaching fleet represents the strategic and technological imbalance between Earth and the Trisolaran civilisation.",relation:"EXTERNAL THREAT · INTERSTELLAR ARRIVAL",image:""}
@@ -132,13 +132,13 @@ datasets.animation.nodes=datasets.animation.nodes.filter(n=>!["cheng","yun","tri
 datasets.animation.nodes.push(
 {id:"wang",name:"Wang Miao",initials:"WM",link:"../characters/wang-miao.html",image:"",copy:"A nanomaterials scientist whose investigation leads into the Three-Body game.",relation:"SCIENTIFIC INVESTIGATION"},
 {id:"ye",name:"Ye Wenjie",initials:"YW",link:"../characters/ye-wenjie.html",image:"",copy:"The astrophysicist whose Red Coast decision begins the chain of events.",relation:"RED COAST · FIRST CONTACT"},
-{id:"ding",name:"Ding Yi",initials:"DY",link:"#",image:"../../assets/characters/animation-ding-yi.jpg",source:"Bilibili official promotional still",copy:"A theoretical physicist whose observations challenge scientific assumptions.",relation:"PHYSICS · SCIENTIFIC COMMUNITY"},
+{id:"ding",name:"Ding Yi",initials:"DY",link:"#",copy:"A theoretical physicist whose observations challenge scientific assumptions.",relation:"PHYSICS · SCIENTIFIC COMMUNITY"},
 {id:"zhuang",name:"Zhuang Yan",initials:"ZY",link:"#",image:"",copy:"A character important to Luo Ji's personal life and motivations.",relation:"LUO JI · PERSONAL MOTIVATION"},
 {id:"elena",name:"Elena",initials:"EL",link:"#",image:"",copy:"A character credited in the animation's voice cast.",relation:"SUPPORTING CHARACTER"},
 {id:"galning",name:"Galning",initials:"GA",link:"#",image:"",copy:"A historical figure represented in the Three-Body game's simulation.",relation:"GAME SIMULATION"},
 {id:"diaz",name:"Rey Diaz",initials:"RD",link:"#",image:"",copy:"A Wallfacer whose plan is built around military power and deterrence.",relation:"WALLFACER · DETERRENCE"},
 {id:"tyler",name:"Frederick Tyler",initials:"FT",link:"#",image:"",copy:"A Wallfacer pursuing a military strategy against the Trisolaran threat.",relation:"WALLFACER · MILITARY STRATEGY"},
-{id:"hines",name:"Bill Hines",initials:"BH",link:"#",image:"../../assets/characters/animation-bill-hines.jpg",source:"Moegirl · animation character poster",copy:"A Wallfacer whose plan focuses on human cognition and mental resistance.",relation:"WALLFACER · MENTAL STRATEGY"},
+{id:"hines",name:"Bill Hines",initials:"BH",link:"#",copy:"A Wallfacer whose plan focuses on human cognition and mental resistance.",relation:"WALLFACER · MENTAL STRATEGY"},
 {id:"kant",name:"Kent",initials:"KN",link:"#",image:"",copy:"A supporting character named in the animation voice cast.",relation:"SUPPORTING CHARACTER"},
 {id:"von",name:"Von Neumann",initials:"VN",link:"#",image:"",copy:"A historical figure portrayed in the game's simulated civilisation.",relation:"GAME SIMULATION"},
 {id:"mozi",name:"Mozi",initials:"MZ",link:"#",image:"",copy:"A historical philosopher represented in the game's simulation.",relation:"GAME SIMULATION"},
@@ -175,7 +175,9 @@ function render(key){
  data.nodes.forEach((n,i)=>{const b=document.createElement("button");b.type="button";b.className="orbit-node";const count=data.nodes.length;const ring=i<12?0:1;const ringIndex=ring===0?i:i-12;const ringCount=ring===0?Math.min(12,count):count-12;const angle=(-Math.PI/2)+(2*Math.PI*ringIndex/ringCount);const rx=ring===0?39:23,ry=ring===0?40:25;b.style.left=(50+Math.cos(angle)*rx)+"%";b.style.top=(50+Math.sin(angle)*ry)+"%";b.dataset.id=n.id;b.setAttribute("aria-pressed","false");b.setAttribute("aria-label","Explore "+n.name);const p=document.createElement("span");p.className="portrait";const initials=document.createElement("span");initials.textContent=n.initials;initials.style.position="relative";initials.style.zIndex="1";p.appendChild(initials);if(n.image){const im=document.createElement("img");im.src=n.image;im.alt=n.name+" portrait";im.loading="eager";im.referrerPolicy="no-referrer";im.decoding="async";im.onerror=()=>{im.remove();};p.appendChild(im);}const label=document.createElement("span");label.className="node-name";label.textContent=n.name;b.append(p,label);b.addEventListener("click",()=>show(n));nodes.appendChild(b);});
  show(data.nodes[0]);
 }
-tabs.forEach(t=>{t.addEventListener("click",()=>render(t.dataset.adaptation));t.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();render(t.dataset.adaptation);}});});
-render("netflix");
+function choose(key,updateUrl=true){if(!datasets[key])key="netflix";if(updateUrl){const url=new URL(window.location.href);url.searchParams.set("adaptation",key);window.history.replaceState({}, "", url);}render(key);}
+tabs.forEach(t=>{t.addEventListener("click",()=>choose(t.dataset.adaptation));});
+window.addEventListener("popstate",()=>choose(new URL(window.location.href).searchParams.get("adaptation")||"netflix",false));
+choose(new URL(window.location.href).searchParams.get("adaptation")||"netflix",false);
 })();
 </script></body></html>
