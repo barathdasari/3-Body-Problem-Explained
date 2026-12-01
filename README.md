@@ -65,3 +65,10 @@ Reference sources:
 - [WeTV — Three-Body (2023), episode listing](https://wetv.vip/en/play/h31rop8wfso9jnh-Three-Body/c0045zkzkqr-EP30%3A%20Three-Body)
 
 The site keeps the Netflix, Tencent and animated adaptations as separate continuities. Character entries are editorial summaries, not reproductions of scripts or dialogue.
+
+
+## Expanded viewer guides
+- [Complete Netflix Season 1 explanation](pages/guides/netflix-season-1-explained.html): all eight episodes explained with plot logic, character motivations, science, strategy, consequences and unresolved questions.
+- [Concept glossary](pages/guides/concepts.html): plain-language definitions for the three-body problem, San-Ti, Sophons, Red Coast, Fermi paradox, ETO, Dark Forest, Wallfacers, Staircase Project, nanofibres, accelerators and related terms.
+- Character dossiers now include source-credited adaptation stills, with separate Netflix and Tencent images for Ye Wenjie.
+- Tencent's 30 numbered episode links open the official WeTV series listing. Individual episode summaries are not fabricated where reliable public synopses are unavailable.
