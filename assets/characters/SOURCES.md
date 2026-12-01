@@ -1,0 +1,13 @@
+# Character image credits
+
+Editorial reference images for the Three-Body Problem fan archive. Images remain the property of their respective rights holders; credits below identify the source, not a transfer of rights.
+
+- **Vera Ye** — Netflix 2024: Screen Rant; [original image](https://static1.srcdn.com/wordpress/wp-content/uploads/2024/03/3-body-problem-vera-ye.jpg). Status: Not downloaded (source blocked/unavailable).
+- **Young and older Ye Wenjie** — Netflix 2024: Los Angeles Times; [original image](https://ca-times.brightspotcdn.com/dims4/default/a011b86/2147483647/strip/true/crop/3600x2374%2B0%2B0/resize/1200x791%21/quality/75/?url=https%3A%2F%2Fcalifornia-times-brightspot.s3.amazonaws.com%2F05%2Ff6%2Feb2cf26d4c8c8ed95f108cc87cdf%2F3bp-101-unit-08576rc-jpg-3bp-101-unit-08576rc.jpg). Status: Downloaded.
+- **Jin Cheng** — Netflix 2024: Netflix Tudum; [original image](https://dnm.nflximg.net/api/v6/2DuQlx0fM4wd1nzqm5BFBi6ILa8/AAAAQRzL1USwV_WPGVLpl2u5RTjS-aqZ_v5GR6EKeODxn6Y2erPaCvQl27v7n7xQ8sP2V0269z323D-SLpJAlz17MwyUe5ee7ZHy_BGqfxinIH8WXuzrEVCdLfomtbCQJn7g29kSJCsrROjA_YohN60o8H8U.jpg?r=b2c). Status: Downloaded.
+- **Auggie Salazar** — Netflix 2024: GamesRadar+; [original image](https://cdn.mos.cms.futurecdn.net/v2/t%3A0%2Cl%3A419%2Ccw%3A1081%2Cch%3A1081%2Cq%3A80%2Cw%3A1081/xLZno8xRboQrqB9dhiBeBC.jpg). Status: Downloaded.
+- **Da Shi** — Netflix 2024: Netflix Tudum; [original image](https://dnm.nflximg.net/api/v6/2DuQlx0fM4wd1nzqm5BFBi6ILa8/AAAAQUf3aVRZKWaBrTOjqItfcHdpwq_041bXh5SXNEz6qIUenV_4UCjvB3pITZCx4cVHkmxKKYFuYqzxu-jnUf5MZgZq-OB6pNB4dJ19H2I8Ptixz5D0nWsYR5zM7O6ELNoBkxdylRRt_9lygzVfAPdn9MaK.jpg?r=6ff). Status: Downloaded.
+- **Will Downing** — Netflix 2024: TechTudo; [original image](https://s2-techtudo.glbimg.com/wrF6GbcE2I666MCSvHpdtUnARK8%3D/0x132%3A1200x781/984x0/smart/filters%3Astrip_icc%28%29/i.s3.glbimg.com/v1/AUTH_08fbf48bc0524877943fe86e43087e7a/internal_photos/bs/2024/R/Z/WGk4S7SoWzPcu7YCAdcw/aaaaqdq8c7s9cad4-rftrcd-t1ewoa2phzx8qesxcenyzaw9nyru0a6mdlqefi2ztme3s-76tr0l8qjdjuuvfrgvaw5dkklsd5mrgnjz3rtsjiyny0iazxxwnzve3lwautkj7zrqaqvvwjuyugvnpgxsoil.jpg). Status: Downloaded.
+- **Wang Miao** — Tencent 2023: ifeng; [original image](https://x0.ifengimg.com/ucms/2022_26/2EA8CA0F59E6B3BF20D5F5A8ACE0D452DF769045_size58_w1256_h674.jpg). Status: Downloaded.
+- **Shi Qiang** — Tencent 2023: iMedia; [original image](https://p1-tt.byteimg.com/origin/tos-cn-i-qvj2lq49k0/656fca5c79d34e6e84eb5a41c4e81ed4.jpg). Status: Downloaded.
+- **Older Ye Wenjie** — Tencent 2023: Sohu; [original image](https://p1.itc.cn/q_70/images03/20230216/c1bb01328121432694f4c6adb5c55c00.png). Status: Downloaded.
