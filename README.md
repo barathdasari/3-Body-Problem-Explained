@@ -86,3 +86,13 @@ The site keeps the Netflix, Tencent and animated adaptations as separate continu
 
 - [Tencent 2023 full episode guide](pages/guides/tencent-season-1-explained.html): all 30 episodes with original paraphrased plot recaps and explanatory notes.
 - [Bilibili 2022 animation guide](pages/guides/animation-season-1.html): all 15 official episode titles with story recaps and explanations of the Wallfacer arc and science-fiction concepts.
+
+
+## Complete adaptation guides
+- **Netflix 2024:** [Season 1 explained](pages/guides/netflix-season-1-explained.html) — eight episodes, character motivations, science and finale.
+- **Tencent 2023:** [All 30 episodes explained](pages/guides/tencent-season-1-explained.html) — investigation, Red Coast history, ETO factions, Sophons and finale. The finale is consolidated into episode 30 to match the official episode count.
+- **Bilibili animation 2022:** [All 15 episodes explained](pages/guides/animation-season-1.html) — the Wallfacer era, Breakers, strategic deception and Dark Forest ideas.
+- [Tencent episode index](pages/episodes/tencent-season-1.html) links directly to each chapter in the complete walkthrough.
+- Episode concept links open contextual popups; glossary links also open overlays without moving the reader down the page.
+- The concept glossary distinguishes established physics from fictional extrapolations and includes a deeper chapter on gravity, three-body dynamics, numerical prediction, chaos and orbital stability.
+
