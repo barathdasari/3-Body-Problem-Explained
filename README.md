@@ -45,3 +45,20 @@ Character references are based on official adaptation materials, including [Netf
 ## Editorial note
 
 This project distinguishes screen adaptations instead of merging their casts, timelines or story details. Explanations are original summaries, not reproductions of scripts or books. Spoiler-sensitive deep dives should be labelled by adaptation and episode.
+
+
+## Character and episode archive
+
+The expanded archive adds permanent character pages and adaptation-specific episode guides:
+
+- Character dossiers: [Ye Wenjie](pages/characters/ye-wenjie.html), [Wang Miao](pages/characters/wang-miao.html), [Shi Qiang](pages/characters/shi-qiang.html), [Jin Cheng](pages/characters/jin-cheng.html), [Auggie Salazar](pages/characters/auggie-salazar.html), and [Da Shi](pages/characters/da-shi.html).
+- Episode guide hub: [Browse episode guides](pages/episodes/index.html).
+- [Netflix Season 1](pages/episodes/netflix-season-1.html) includes all eight official episode titles, paraphrased spoiler-light summaries and expandable spoiler notes.
+- [Tencent Three-Body (2023)](pages/episodes/tencent-season-1.html) includes a numbered 30-episode index. The guide does not invent individual episode titles or summaries where they have not been verified.
+
+Reference sources:
+- [Netflix Tudum — 3 Body Problem Season 1 episode recap guide](https://www.netflix.com/tudum/articles/3-body-problem-season-1-episode-recap-guide)
+- [Netflix — 3 Body Problem official series page](https://www.netflix.com/in/title/81024821)
+- [WeTV — Three-Body (2023), episode listing](https://wetv.vip/en/play/h31rop8wfso9jnh-Three-Body/c0045zkzkqr-EP30%3A%20Three-Body)
+
+The site keeps the Netflix, Tencent and animated adaptations as separate continuities. Character entries are editorial summaries, not reproductions of scripts or dialogue.
