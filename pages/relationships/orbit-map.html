@@ -12,7 +12,7 @@
 .adaptation-tabs button{border:1px solid var(--line);background:#101722;color:var(--muted);padding:12px 15px;font:10px var(--mono);letter-spacing:.08em;cursor:pointer}
 .adaptation-tabs button[aria-pressed=true]{border-color:var(--red);color:#fff;background:rgba(239,70,63,.12)}
 .orbit-layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px;align-items:stretch}
-.orbit-stage{position:relative;min-height:660px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 48%,rgba(31,49,70,.52),transparent 55%),radial-gradient(ellipse at 50% 50%,#0c1420,#060910 75%);isolation:isolate}
+.orbit-stage{position:relative;min-height:940px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 48%,rgba(31,49,70,.52),transparent 55%),radial-gradient(ellipse at 50% 50%,#0c1420,#060910 75%);isolation:isolate}
 .orbit-stage:before{content:"";position:absolute;inset:0;opacity:.35;background-image:radial-gradient(1px 1px at 12% 21%,#fff 50%,transparent 100%),radial-gradient(1px 1px at 81% 13%,#fff 50%,transparent 100%),radial-gradient(1px 1px at 67% 72%,#fff 50%,transparent 100%),radial-gradient(1px 1px at 28% 82%,#fff 50%,transparent 100%),radial-gradient(2px 2px at 48% 32%,#fff 50%,transparent 100%),radial-gradient(1px 1px at 91% 54%,#fff 50%,transparent 100%);background-size:280px 230px;z-index:-1}
 .orbit-svg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
 .orbit-svg ellipse,.orbit-svg path{fill:none;stroke:rgba(183,205,225,.23);stroke-width:1.2;stroke-dasharray:3 8}
@@ -20,8 +20,8 @@
 .orbit-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:116px;height:116px;border-radius:50%;display:grid;place-items:center;text-align:center;border:1px solid rgba(239,70,63,.65);background:radial-gradient(circle,#263344,#101722 70%);box-shadow:0 0 50px rgba(239,70,63,.16);font:10px/1.5 var(--mono);letter-spacing:.1em;color:#fff;z-index:2}
 .orbit-center span{display:block;color:var(--red);font-size:8px}
 .orbit-node{position:absolute;z-index:3;transform:translate(-50%,-50%);width:88px;border:0;background:transparent;color:#fff;cursor:pointer;text-align:center;padding:0}
-.orbit-node .portrait{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;margin:0 auto 7px;border:2px solid rgba(211,224,238,.72);background:linear-gradient(145deg,#34465b,#111925);box-shadow:0 0 0 5px rgba(255,255,255,.035);overflow:hidden;font:600 15px var(--display);color:#fff}
-.orbit-node img{width:100%;height:100%;object-fit:cover;display:block}
+.orbit-node .portrait{width:54px;height:54px;position:relative;border-radius:50%;display:grid;place-items:center;margin:0 auto 7px;border:2px solid rgba(211,224,238,.72);background:linear-gradient(145deg,#34465b,#111925);box-shadow:0 0 0 5px rgba(255,255,255,.035);overflow:hidden;font:600 15px var(--display);color:#fff}
+.orbit-node img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
 .orbit-node .node-name{display:inline-block;max-width:112px;padding:4px 7px;background:rgba(5,9,15,.88);border:1px solid rgba(211,224,238,.18);font:8px/1.35 var(--mono);letter-spacing:.04em;text-transform:uppercase;white-space:normal}
 .orbit-node[aria-pressed=true] .portrait{border-color:var(--red);box-shadow:0 0 0 5px rgba(239,70,63,.17),0 0 28px rgba(239,70,63,.45)}
 .orbit-node[aria-pressed=true] .node-name{border-color:var(--red);color:#fff}
@@ -39,8 +39,8 @@
 .map-legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font:9px var(--mono);margin:15px 0}
 .map-legend span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:7px}
 .map-note{border-left:2px solid var(--red);background:var(--panel);padding:14px 16px;margin-top:20px;color:var(--muted);font-size:11px;line-height:1.8}
-@media(max-width:850px){.orbit-layout{grid-template-columns:1fr}.orbit-stage{min-height:620px}.orbit-detail{display:grid;grid-template-columns:130px 1fr;gap:0 15px;min-height:0}.detail-image{grid-row:1/5;height:150px}.detail-kicker{margin-top:4px}.orbit-detail h2{font-size:21px}.detail-connection{grid-column:1/-1;margin-top:12px}.detail-link{grid-column:1/-1}}
-@media(max-width:560px){.orbit-stage{min-height:560px}.orbit-node{width:70px}.orbit-node .portrait{width:48px;height:48px}.orbit-node .node-name{font-size:7px;padding:3px 5px}.orbit-center{width:84px;height:84px;font-size:8px}.orbit-detail{grid-template-columns:95px 1fr;padding:12px;gap:0 11px}.detail-image{height:120px}.orbit-detail h2{font-size:18px}.orbit-detail p{font-size:11px}.detail-kicker{font-size:8px}.article-title{font-size:48px}}
+@media(max-width:850px){.orbit-stage{min-height:980px}.orbit-layout{grid-template-columns:1fr}.orbit-stage{min-height:620px}.orbit-detail{display:grid;grid-template-columns:130px 1fr;gap:0 15px;min-height:0}.detail-image{grid-row:1/5;height:150px}.detail-kicker{margin-top:4px}.orbit-detail h2{font-size:21px}.detail-connection{grid-column:1/-1;margin-top:12px}.detail-link{grid-column:1/-1}}
+@media(max-width:560px){.orbit-stage{min-height:1180px}.orbit-node{width:70px}.orbit-node .portrait{width:48px;height:48px}.orbit-node .node-name{font-size:7px;padding:3px 5px}.orbit-center{width:84px;height:84px;font-size:8px}.orbit-detail{grid-template-columns:95px 1fr;padding:12px;gap:0 11px}.detail-image{height:120px}.orbit-detail h2{font-size:18px}.orbit-detail p{font-size:11px}.detail-kicker{font-size:8px}.article-title{font-size:48px}}
 </style></head>
 <body>
 <header class="article-top"><a class="article-brand" href="../../index.html">3<span>•</span> THREE-BODY EXPLAINED</a><nav><a href="../../index.html#universe">UNIVERSE</a><a href="../characters/ye-wenjie.html">CHARACTERS</a><a href="../guides/concepts.html">CONCEPTS</a><a href="../episodes/index.html">EPISODES</a></nav></header>
@@ -67,7 +67,7 @@
 <div class="detail-kicker" id="detail-kicker">SELECTED CHARACTER</div>
 <h2 id="detail-name">Choose a character</h2>
 <p id="detail-copy">Tap any portrait in the orbit map to understand their role, motivations and connections in this adaptation.</p>
-<div class="detail-connection" id="detail-connection">THE MAP IS ADAPTATION-SPECIFIC</div>
+<div class="detail-connection" id="detail-connection">THE MAP IS ADAPTATION-SPECIFIC</div><p id="photo-credit" class="photo-credit">Verified portrait sources are credited; unavailable portraits use initials.</p>
 <a class="detail-link" id="detail-link" href="../characters/ye-wenjie.html">OPEN CHARACTER DOSSIER ↗</a>
 </aside>
 </div>
@@ -108,7 +108,7 @@ animation:{center:"BILIBILI 2022",nodes:[
 ]}
 };
 const nodes=document.getElementById("orbit-nodes"),tabs=[...document.querySelectorAll("[data-adaptation]")];
-const detail={image:document.getElementById("detail-image"),kicker:document.getElementById("detail-kicker"),name:document.getElementById("detail-name"),copy:document.getElementById("detail-copy"),connection:document.getElementById("detail-connection"),link:document.getElementById("detail-link")};
+const detail={image:document.getElementById("detail-image"),kicker:document.getElementById("detail-kicker"),name:document.getElementById("detail-name"),copy:document.getElementById("detail-copy"),connection:document.getElementById("detail-connection"),credit:document.getElementById("photo-credit"),link:document.getElementById("detail-link")};
 let active="netflix",selected=null;
 function show(node){
  selected=node.id;
@@ -121,7 +121,7 @@ function show(node){
 function render(key){
  active=key;const data=datasets[key];nodes.innerHTML="";document.querySelector(".orbit-center").innerHTML=data.center+'<span>CHARACTER<br>GRAVITY</span>';
  tabs.forEach(t=>t.setAttribute("aria-pressed",String(t.dataset.adaptation===key)));
- data.nodes.forEach(n=>{const b=document.createElement("button");b.type="button";b.className="orbit-node";b.style.left=n.x+"%";b.style.top=n.y+"%";b.dataset.id=n.id;b.setAttribute("aria-pressed","false");b.setAttribute("aria-label","Explore "+n.name);const p=document.createElement("span");p.className="portrait";if(n.image){const im=document.createElement("img");im.src=n.image;im.alt="";im.loading="lazy";im.onerror=()=>{p.textContent=n.initials;};p.appendChild(im);}else p.textContent=n.initials;const label=document.createElement("span");label.className="node-name";label.textContent=n.name;b.append(p,label);b.addEventListener("click",()=>show(n));nodes.appendChild(b);});
+ data.nodes.forEach((n,i)=>{const b=document.createElement("button");b.type="button";b.className="orbit-node";const count=data.nodes.length;const ring=i<12?0:1;const ringIndex=ring===0?i:i-12;const ringCount=ring===0?Math.min(12,count):count-12;const angle=(-Math.PI/2)+(2*Math.PI*ringIndex/ringCount);const rx=ring===0?39:23,ry=ring===0?40:25;b.style.left=(50+Math.cos(angle)*rx)+"%";b.style.top=(50+Math.sin(angle)*ry)+"%";b.dataset.id=n.id;b.setAttribute("aria-pressed","false");b.setAttribute("aria-label","Explore "+n.name);const p=document.createElement("span");p.className="portrait";const initials=document.createElement("span");initials.textContent=n.initials;initials.style.position="relative";initials.style.zIndex="1";p.appendChild(initials);if(n.image){const im=document.createElement("img");im.src=n.image;im.alt=n.name+" portrait";im.loading="lazy";im.onerror=()=>{im.remove();};p.appendChild(im);}const label=document.createElement("span");label.className="node-name";label.textContent=n.name;b.append(p,label);b.addEventListener("click",()=>show(n));nodes.appendChild(b);});
  show(data.nodes[0]);
 }
 tabs.forEach(t=>t.addEventListener("click",()=>render(t.dataset.adaptation)));
