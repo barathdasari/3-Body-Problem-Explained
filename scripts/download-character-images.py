@@ -14,7 +14,7 @@ for item in items:
             data=response.read()
             ctype=response.headers.get("Content-Type","").lower()
         if len(data)<5000: raise ValueError("response too small")
-        if data[:3]!=b"\xff\xd8\xff" and not data.startswith(b"\x89PNG\r\n\x1a\n") and not (len(data)>12 and data[8:12]==b"WEBP"):
+        if data[:3]!=b"\xff\xd8\xff" and not data.startswith(b"\x89PNG\r\n\x1a\n") and not (len(data)>12 and data[8:12]==b"WEBP") and not (len(data)>12 and data[4:12] in (b"ftypavif",b"ftypavis")):
             raise ValueError("response is not a JPEG/PNG/WebP image ("+ctype+")")
         path.write_bytes(data); ok.append(item["file"])
         print("OK",item["file"],len(data))
