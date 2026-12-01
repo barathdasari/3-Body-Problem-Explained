@@ -42,6 +42,6 @@
   volume.addEventListener("input",()=>{audio.volume=Number(volume.value);localStorage.setItem(VOL,String(audio.volume));});
   audio.addEventListener("error",()=>{if(enabled){enabled=false;localStorage.setItem(KEY,"false");info.textContent="Track file not installed";paint();}});
   paint();
-  if(enabled){enabled=false;localStorage.setItem(KEY,"false");paint();}
+  if(enabled){audio.play().then(()=>paint()).catch(()=>{info.textContent="Tap sound to resume";paint();});}
   window.addEventListener("pagehide",()=>audio.pause());
 })();
