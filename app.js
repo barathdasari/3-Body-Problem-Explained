@@ -151,7 +151,7 @@ document.addEventListener("click", event => {
 
 document.querySelectorAll("img").forEach(img => {
   img.addEventListener("error", () => {
-    img.style.opacity = ".15";
-    img.alt = img.alt + " (image unavailable)";
+    img.classList.add("image-unavailable");
+    img.alt = img.alt + " — image could not load; see the credited source link where provided.";
   });
 });
