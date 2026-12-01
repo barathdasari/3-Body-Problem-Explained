@@ -77,15 +77,20 @@ const profiles = {
 const characterPageRoutes = {"Ye Wenjie":"ye-wenjie","Wang Miao":"wang-miao","Shi Qiang":"shi-qiang","Jin Cheng":"jin-cheng","Auggie Salazar":"auggie-salazar","Da Shi":"da-shi"};
 
 const searchIndex = [
-  ["The Dark Forest","A fictional theory of cosmic sociology and strategic silence.","#article-dark-forest"],
-  ["Sophons","Advanced fictional particles used for surveillance and interference.","#article-sophon"],
-  ["The Three-Body Problem","The classical mechanics problem of three mutually gravitating bodies.","#article-threebody"],
-  ["Wallfacer Project","A strategy built around private plans and opaque intentions.","#article-wallfacer"],
+  ["The Dark Forest","A fictional theory of cosmic sociology and strategic silence.","./pages/guides/concepts.html#dark-forest"],
+  ["Sophons","Advanced fictional particles used for surveillance and interference.","./pages/guides/concepts.html#sophons"],
+  ["The Three-Body Problem","The classical mechanics problem of three mutually gravitating bodies.","./pages/guides/concepts.html#three-body-problem"],
+  ["Wallfacer Project","A strategy built around private plans and opaque intentions.","./pages/guides/concepts.html#wallfacer-project"],
   ["Netflix adaptation","The 2024 international live-action series.","#adaptation-netflix"],
   ["Tencent adaptation","The 2023 Chinese live-action series.","#adaptation-tencent"],
   ["Animation","The Chinese animated adaptation.","#adaptation-animation"],
   ["Netflix episode guide","All eight Season 1 episodes.","./pages/episodes/netflix-season-1.html"],
+  ["Netflix Season 1 explained","Full plot, science, concepts and character motivations for all eight episodes.","./pages/guides/netflix-season-1-explained.html"],
+  ["Concept glossary","Plain-language explanations of the science, technology and strategy.","./pages/guides/concepts.html"],
   ["Tencent episode guide","Thirty numbered episodes.","./pages/episodes/tencent-season-1.html"],
+  ["Tencent Three-Body explained","All 30 episodes with plot logic, character motivations and science context.","./pages/guides/tencent-season-1-explained.html"],
+  ["Bilibili animation explained","All 15 episodes covering the Wallfacer era and The Dark Forest.","./pages/guides/animation-season-1.html"],
+  ["Bilibili animation characters","Adaptation-specific profiles for Luo Ji, Shi Qiang and other animated characters.","./pages/characters/animation.html"],
   ["Episode guides","Browse adaptation-specific episode guides.","./pages/episodes/index.html"],
   ["Timeline","A high-level chronology of the story.","#timeline"],
   ...Object.entries(profiles).map(([name, profile]) => [name, profile.meta + " " + profile.copy, characterPageRoutes[name] ? "./pages/characters/" + characterPageRoutes[name] + ".html" : "#characters"])
@@ -96,17 +101,17 @@ const searchInput = document.querySelector("#site-search");
 const results = document.querySelector("#search-results");
 const topicDialog = document.querySelector("#topic-dialog");
 
-document.querySelector("#search-open").addEventListener("click", () => {
+document.querySelector("#search-open")?.addEventListener("click", () => {
   searchDialog.showModal();
   searchInput.focus();
 });
 
-document.querySelector("#menu-toggle").addEventListener("click", () => {
-  document.querySelector(".main-nav").classList.toggle("open");
+document.querySelector("#menu-toggle")?.addEventListener("click", () => {
+  document.querySelector(".main-nav")?.classList.toggle("open");
 });
 
 document.querySelectorAll(".main-nav a").forEach(link => {
-  link.addEventListener("click", () => document.querySelector(".main-nav").classList.remove("open"));
+  link.addEventListener("click", () => document.querySelector(".main-nav")?.classList.remove("open"));
 });
 
 function renderResults(query = "") {
@@ -135,21 +140,54 @@ function renderResults(query = "") {
   });
 }
 
-renderResults();
-searchInput.addEventListener("input", event => renderResults(event.target.value));
+if (results) renderResults();
+searchInput?.addEventListener("input", event => renderResults(event.target.value));
 
 
 
-document.querySelectorAll('a[href^="#"]').forEach(link => {
-  link.addEventListener("click", () => {
-    const nav = document.querySelector(".main-nav");
-    if (nav.classList.contains("open")) nav.classList.remove("open");
-  });
+document.addEventListener("click", event => {
+  const link = event.target.closest("a");
+  if (!link) return;
+  const nav = document.querySelector(".main-nav");
+  if (nav?.classList.contains("open")) nav.classList.remove("open");
 });
 
 document.querySelectorAll("img").forEach(img => {
   img.addEventListener("error", () => {
-    img.style.opacity = ".15";
-    img.alt = img.alt + " (image unavailable)";
+    img.classList.add("image-unavailable");
+    img.alt = img.alt + " — image could not load; see the credited source link where provided.";
   });
 });
+
+
+// Adaptation selector: only show characters from the selected screen continuity.
+const sourceDescriptions = {
+  netflix: ["NETFLIX · 2024", "An eight-episode international live-action adaptation centred on the Oxford Five. Character functions from the novels are redistributed across a contemporary ensemble."],
+  tencent: ["TENCENT · 2023", "A 30-episode Chinese-language live-action adaptation that follows Wang Miao, Shi Qiang and Ye Wenjie through a slower investigative structure."],
+  animation: ["BILIBILI · 2022", "A 15-episode animated adaptation based on The Dark Forest, moving the focus to Luo Ji and the Wallfacer era. Its character gallery is being built from animation-specific artwork."]
+};
+const sourceButtons = document.querySelectorAll(".source-choice");
+const characterCards = document.querySelectorAll("#character-grid [data-source]");
+const sourceIntro = document.querySelector("#source-intro");
+function selectSource(source) {
+  sourceButtons.forEach(button => {
+    const active = button.dataset.source === source;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+  characterCards.forEach(card => {
+    const show = card.dataset.source === source;
+    card.hidden = !show;
+    card.classList.toggle("is-visible", show && card.classList.contains("source-empty"));
+  });
+  if (sourceIntro && sourceDescriptions[source]) {
+    sourceIntro.replaceChildren();
+    const heading = document.createElement("strong");
+    heading.textContent = sourceDescriptions[source][0];
+    const copy = document.createElement("p");
+    copy.textContent = sourceDescriptions[source][1];
+    sourceIntro.append(heading, copy);
+  }
+}
+sourceButtons.forEach(button => button.addEventListener("click", () => selectSource(button.dataset.source)));
+if (sourceButtons.length) selectSource("netflix");
