@@ -67,7 +67,7 @@
 <div class="detail-kicker" id="detail-kicker">SELECTED CHARACTER</div>
 <h2 id="detail-name">Choose a character</h2>
 <p id="detail-copy">Tap any portrait in the orbit map to understand their role, motivations and connections in this adaptation.</p>
-<div class="detail-connection" id="detail-connection">THE MAP IS ADAPTATION-SPECIFIC</div><p id="photo-credit" class="photo-credit">Verified portrait sources are credited; unavailable portraits use initials.</p>
+<div class="detail-connection" id="detail-connection">THE MAP IS ADAPTATION-SPECIFIC</div><p id="photo-credit" class="photo-credit">Verified portrait sources are credited; unavailable portraits use initials.</p><p id="photo-credit" class="photo-credit">Verified portrait sources are credited; unavailable portraits use initials.</p>
 <a class="detail-link" id="detail-link" href="../characters/ye-wenjie.html">OPEN CHARACTER DOSSIER ↗</a>
 </aside>
 </div>
@@ -156,7 +156,7 @@ let active="netflix",selected=null;
 function show(node){
  selected=node.id;
  nodes.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.id===selected)));
- detail.image.innerHTML=node.image?'<img src="'+node.image+'" alt="'+node.name+'" onerror="this.remove();this.parentElement.textContent=\''+node.initials+'\'">':node.initials;
+ detail.image.innerHTML="";const fallback=document.createElement("span");fallback.textContent=node.initials;detail.image.appendChild(fallback);if(node.image){const portrait=document.createElement("img");portrait.src=node.image;portrait.alt=node.name+" portrait";portrait.loading="lazy";portrait.onerror=()=>portrait.remove();detail.image.appendChild(portrait);detail.credit.textContent=node.source||"External portrait source; initials remain visible if unavailable.";}else{detail.credit.textContent="No verified still available for this character; initials are shown rather than a misidentified image.";}
  detail.kicker.textContent=active==="netflix"?"NETFLIX · 2024":active==="tencent"?"TENCENT · 2023":"BILIBILI ANIMATION · 2022";
  detail.name.textContent=node.name;detail.copy.textContent=node.copy;detail.connection.textContent=node.relation;
  if(node.link!=="#"){detail.link.href=node.link;detail.link.style.display="inline-flex";}else{detail.link.style.display="none";}
