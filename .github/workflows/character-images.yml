@@ -10,6 +10,9 @@ on:
       - 'assets/characters/manifest.json'
       - 'scripts/download-character-images.py'
       - '.github/workflows/character-images.yml'
+concurrency:
+  group: character-images-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
