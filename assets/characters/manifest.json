@@ -1,12 +1,5 @@
 [
   {
-    "file": "netflix-vera-ye.jpg",
-    "url": "https://static1.srcdn.com/wordpress/wp-content/uploads/2024/03/3-body-problem-vera-ye.jpg",
-    "character": "Vera Ye",
-    "adaptation": "Netflix 2024",
-    "credit": "Screen Rant"
-  },
-  {
     "file": "netflix-ye-wenjie.jpg",
     "url": "https://ca-times.brightspotcdn.com/dims4/default/a011b86/2147483647/strip/true/crop/3600x2374%2B0%2B0/resize/1200x791%21/quality/75/?url=https%3A%2F%2Fcalifornia-times-brightspot.s3.amazonaws.com%2F05%2Ff6%2Feb2cf26d4c8c8ed95f108cc87cdf%2F3bp-101-unit-08576rc-jpg-3bp-101-unit-08576rc.jpg",
     "character": "Young and older Ye Wenjie",
@@ -61,5 +54,89 @@
     "character": "Older Ye Wenjie",
     "adaptation": "Tencent 2023",
     "credit": "Sohu"
+  },
+  {
+    "file": "netflix-saul-durand.jpg",
+    "url": "https://dnm.nflximg.net/api/v6/BvVbc2Wxr2w6QuoANoSpJKEIWjQ/AAAAQXw6W2mB0ULGSNjQFN1X6L1jVS2m6FcTv2ZXBThf04_OJwwaLrsQgAFf8PM-YZy6Yhvye7IGd-S2EF23R7wjXx4BHrwVhTLczaZ7_WtbmbyUc6dBIelgPLlYR82l3YeMzdJbN--su98wqubx8su2Mr3v.jpg?r=3a3",
+    "character": "Saul Durand",
+    "adaptation": "Netflix 2024",
+    "credit": "Netflix Tudum"
+  },
+  {
+    "file": "netflix-jack-rooney.jpg",
+    "url": "https://dnm.nflximg.net/api/v6/2DuQlx0fM4wd1nzqm5BFBi6ILa8/AAAAQTV6d0DFHXDYncN8SRzHFhkrKGA2FXg-ZLFWdjpfmbd6-pTA9Q2NCXD1XhLW1F31GTf3bA8IF9VAVSD5SVp-o00-AFODWxXoUTJQexoeV1eXc5MxXtcOLDZRzPYMgHL6gOjYOa8_9KBfO5Q09FSmAq_p.jpg?r=20a",
+    "character": "Jack Rooney",
+    "adaptation": "Netflix 2024",
+    "credit": "Netflix Tudum"
+  },
+  {
+    "file": "netflix-thomas-wade.jpg",
+    "url": "https://cdn.mos.cms.futurecdn.net/28drrbbUo2ma5RjZtLdsL6.jpg",
+    "character": "Thomas Wade",
+    "adaptation": "Netflix 2024",
+    "credit": "Tom's Guide"
+  },
+  {
+    "file": "netflix-tatiana-haas.jpg",
+    "url": "https://s2-techtudo.glbimg.com/yL4wxF0uqUaD97Fji97cSaGUIT0%3D/0x0%3A1200x800/984x0/smart/filters%3Astrip_icc%28%29/i.s3.glbimg.com/v1/AUTH_08fbf48bc0524877943fe86e43087e7a/internal_photos/bs/2024/o/W/oIkNisQAW7VW4K4RgC8g/aaaaqwgehuxu2zxrdpaxwefqk4fpswrtsj4yqj8peueqipxhjsk36mpd1bhxcif2e0kzvwosw0tbzpd2eo24n-qmhm-an8-57jwowhng6nyi6iptidcpphbqr1wzn5fgvslrcz2mmxa-lrwezr1nmxqks1dv.jpg",
+    "character": "Tatiana Haas",
+    "adaptation": "Netflix 2024",
+    "credit": "TechTudo"
+  },
+  {
+    "file": "netflix-raj-varma.jpg",
+    "url": "https://cdn.tatlerasia.com/tatlerasia/i/2024/03/25181611-3%E9%AB%94-%E5%8A%87%E7%85%A7-0319%E6%9B%B4%E6%96%B0-15_cover_1600x1067.jpg",
+    "character": "Raj Varma",
+    "adaptation": "Netflix 2024",
+    "credit": "Tatler Asia"
+  },
+  {
+    "file": "netflix-sophon.jpg",
+    "url": "https://assets.capitalfm.com/2024/11/who-plays-sophon-in-3-body-problem--sea-shimooka-1710953133-view-0.jpg",
+    "character": "Sophon",
+    "adaptation": "Netflix 2024",
+    "credit": "Capital FM"
+  },
+  {
+    "file": "tencent-yang-dong.jpg",
+    "url": "https://pix2.tvzhe.com/thumb/character/462/383/405x540.jpg",
+    "character": "Yang Dong",
+    "adaptation": "Tencent 2023",
+    "credit": "TVmao"
+  },
+  {
+    "file": "tencent-shen-yufei.jpg",
+    "url": "https://k.sinaimg.cn/n/sinakd20122/0/w1024h576/20230123/da1b-a126ce189cc3ee8de5fb03dc7adc5cf4.jpg/w700d1q75cms.jpg",
+    "character": "Shen Yufei",
+    "adaptation": "Tencent 2023",
+    "credit": "Sina"
+  },
+  {
+    "file": "tencent-ding-yi.jpg",
+    "url": "https://p1-tt.byteimg.com/origin/tos-cn-i-qvj2lq49k0/d367e0e31d1342849c5af96f7cdf29eb.jpg",
+    "character": "Ding Yi",
+    "adaptation": "Tencent 2023",
+    "credit": "iNews"
+  },
+  {
+    "file": "tencent-chang-weisi.jpg",
+    "url": "https://i.pinimg.com/736x/c9/dd/40/c9dd40348b12a0c58aa4f10a0ebdd74c.jpg",
+    "character": "Chang Weisi",
+    "adaptation": "Tencent 2023",
+    "credit": "Pinterest source; character poster"
+  },
+  {
+    "file": "tencent-pan-han.jpg",
+    "url": "https://storage.moegirl.org.cn/moegirl/commons/0/07/%E6%BD%98%E5%AF%92%E7%94%B5%E8%A7%86%E5%89%A71.jpg%21/fw/800/watermark/url/L21vZWdpcmwvd2F0ZXJtYXJrLnBuZw%3D%3D/align/southeast/margin/10x10/opacity/50?v=20230204172951",
+    "character": "Pan Han",
+    "adaptation": "Tencent 2023",
+    "credit": "Moegirl"
+  },
+  {
+    "file": "tencent-young-ye-wenjie.jpg",
+    "url": "https://www.rmzxw.com.cn/upload/resources/image/2023/02/27/2764289.jpg",
+    "character": "Young Ye Wenjie",
+    "adaptation": "Tencent 2023",
+    "credit": "People's Political Consultative Daily"
   }
 ]
