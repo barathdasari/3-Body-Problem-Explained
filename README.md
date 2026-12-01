@@ -83,3 +83,6 @@ The site keeps the Netflix, Tencent and animated adaptations as separate continu
 
 
 - [Bilibili animation character archive](pages/characters/animation.html): separate featured profiles for Luo Ji, Shi Qiang, Zhuang Yan and Ye Wenjie, with adaptation-specific artwork and publisher credits.
+
+- [Tencent 2023 full episode guide](pages/guides/tencent-season-1-explained.html): all 30 episodes with original paraphrased plot recaps and explanatory notes.
+- [Bilibili 2022 animation guide](pages/guides/animation-season-1.html): all 15 official episode titles with story recaps and explanations of the Wallfacer arc and science-fiction concepts.
