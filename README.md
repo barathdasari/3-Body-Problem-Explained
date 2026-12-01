@@ -52,7 +52,8 @@ This project distinguishes screen adaptations instead of merging their casts, ti
 The expanded archive adds permanent character pages and adaptation-specific episode guides:
 
 - Character dossiers: [Ye Wenjie](pages/characters/ye-wenjie.html), [Wang Miao](pages/characters/wang-miao.html), [Shi Qiang](pages/characters/shi-qiang.html), [Jin Cheng](pages/characters/jin-cheng.html), [Auggie Salazar](pages/characters/auggie-salazar.html), and [Da Shi](pages/characters/da-shi.html).
-- Episode guide hub: [Browse episode guides](pages/episodes/index.html).
+- Episode guide hub: [Browse episode guides](pages/episodes/index.html), with anchored Netflix episode entries and cross-links to character dossiers.
+- Character dossiers include selected Netflix episode connections; Tencent profiles link to the verified series index without inventing per-episode appearances.
 - [Visual archive / source-credited stills gallery](pages/gallery/index.html) with adaptation labels and publisher/source links. The initial gallery includes only stills whose subject/adaptation could be identified from the publishing source.
 - [Relationship maps](pages/relationships/index.html) covering key Netflix and Tencent connections in separate continuity sections; episode-specific changes are reserved for later verified cross-linking.
 - [Netflix Season 1](pages/episodes/netflix-season-1.html) includes all eight official episode titles, paraphrased spoiler-light summaries and expandable spoiler notes.
