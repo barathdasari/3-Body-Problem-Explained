@@ -77,14 +77,16 @@ const profiles = {
 const characterPageRoutes = {"Ye Wenjie":"ye-wenjie","Wang Miao":"wang-miao","Shi Qiang":"shi-qiang","Jin Cheng":"jin-cheng","Auggie Salazar":"auggie-salazar","Da Shi":"da-shi"};
 
 const searchIndex = [
-  ["The Dark Forest","A fictional theory of cosmic sociology and strategic silence.","#article-dark-forest"],
-  ["Sophons","Advanced fictional particles used for surveillance and interference.","#article-sophon"],
-  ["The Three-Body Problem","The classical mechanics problem of three mutually gravitating bodies.","#article-threebody"],
-  ["Wallfacer Project","A strategy built around private plans and opaque intentions.","#article-wallfacer"],
+  ["The Dark Forest","A fictional theory of cosmic sociology and strategic silence.","./pages/guides/concepts.html#dark-forest"],
+  ["Sophons","Advanced fictional particles used for surveillance and interference.","./pages/guides/concepts.html#sophons"],
+  ["The Three-Body Problem","The classical mechanics problem of three mutually gravitating bodies.","./pages/guides/concepts.html#three-body-problem"],
+  ["Wallfacer Project","A strategy built around private plans and opaque intentions.","./pages/guides/concepts.html#wallfacer-project"],
   ["Netflix adaptation","The 2024 international live-action series.","#adaptation-netflix"],
   ["Tencent adaptation","The 2023 Chinese live-action series.","#adaptation-tencent"],
   ["Animation","The Chinese animated adaptation.","#adaptation-animation"],
   ["Netflix episode guide","All eight Season 1 episodes.","./pages/episodes/netflix-season-1.html"],
+  ["Netflix Season 1 explained","Full plot, science, concepts and character motivations for all eight episodes.","./pages/guides/netflix-season-1-explained.html"],
+  ["Concept glossary","Plain-language explanations of the science, technology and strategy.","./pages/guides/concepts.html"],
   ["Tencent episode guide","Thirty numbered episodes.","./pages/episodes/tencent-season-1.html"],
   ["Episode guides","Browse adaptation-specific episode guides.","./pages/episodes/index.html"],
   ["Timeline","A high-level chronology of the story.","#timeline"],
@@ -96,17 +98,17 @@ const searchInput = document.querySelector("#site-search");
 const results = document.querySelector("#search-results");
 const topicDialog = document.querySelector("#topic-dialog");
 
-document.querySelector("#search-open").addEventListener("click", () => {
+document.querySelector("#search-open")?.addEventListener("click", () => {
   searchDialog.showModal();
   searchInput.focus();
 });
 
-document.querySelector("#menu-toggle").addEventListener("click", () => {
-  document.querySelector(".main-nav").classList.toggle("open");
+document.querySelector("#menu-toggle")?.addEventListener("click", () => {
+  document.querySelector(".main-nav")?.classList.toggle("open");
 });
 
 document.querySelectorAll(".main-nav a").forEach(link => {
-  link.addEventListener("click", () => document.querySelector(".main-nav").classList.remove("open"));
+  link.addEventListener("click", () => document.querySelector(".main-nav")?.classList.remove("open"));
 });
 
 function renderResults(query = "") {
@@ -135,16 +137,16 @@ function renderResults(query = "") {
   });
 }
 
-renderResults();
-searchInput.addEventListener("input", event => renderResults(event.target.value));
+if (results) renderResults();
+searchInput?.addEventListener("input", event => renderResults(event.target.value));
 
 
 
-document.querySelectorAll('a[href^="#"]').forEach(link => {
-  link.addEventListener("click", () => {
-    const nav = document.querySelector(".main-nav");
-    if (nav.classList.contains("open")) nav.classList.remove("open");
-  });
+document.addEventListener("click", event => {
+  const link = event.target.closest("a");
+  if (!link) return;
+  const nav = document.querySelector(".main-nav");
+  if (nav?.classList.contains("open")) nav.classList.remove("open");
 });
 
 document.querySelectorAll("img").forEach(img => {
