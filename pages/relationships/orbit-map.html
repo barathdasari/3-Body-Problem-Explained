@@ -180,4 +180,6 @@ tabs.forEach(t=>{t.addEventListener("click",()=>choose(t.dataset.adaptation));})
 window.addEventListener("popstate",()=>choose(new URL(window.location.href).searchParams.get("adaptation")||"netflix",false));
 choose(new URL(window.location.href).searchParams.get("adaptation")||"netflix",false);
 })();
-</script></body></html>
+</script>
+<link rel="stylesheet" href="../../audio-player.css"><script defer src="../../audio-player.js"></script>
+</body></html>
