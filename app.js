@@ -74,6 +74,8 @@ const profiles = {
   }
 };
 
+const characterPageRoutes = {"Ye Wenjie":"ye-wenjie","Wang Miao":"wang-miao","Shi Qiang":"shi-qiang","Jin Cheng":"jin-cheng","Auggie Salazar":"auggie-salazar","Da Shi":"da-shi"};
+
 const searchIndex = [
   ["The Dark Forest","A fictional theory of cosmic sociology and strategic silence.","#article-dark-forest"],
   ["Sophons","Advanced fictional particles used for surveillance and interference.","#article-sophon"],
@@ -82,8 +84,11 @@ const searchIndex = [
   ["Netflix adaptation","The 2024 international live-action series.","#adaptation-netflix"],
   ["Tencent adaptation","The 2023 Chinese live-action series.","#adaptation-tencent"],
   ["Animation","The Chinese animated adaptation.","#adaptation-animation"],
+  ["Netflix episode guide","All eight Season 1 episodes.","./pages/episodes/netflix-season-1.html"],
+  ["Tencent episode guide","Thirty numbered episodes.","./pages/episodes/tencent-season-1.html"],
+  ["Episode guides","Browse adaptation-specific episode guides.","./pages/episodes/index.html"],
   ["Timeline","A high-level chronology of the story.","#timeline"],
-  ...Object.entries(profiles).map(([name, profile]) => [name, profile.meta + " " + profile.copy, "#characters"])
+  ...Object.entries(profiles).map(([name, profile]) => [name, profile.meta + " " + profile.copy, characterPageRoutes[name] ? "./pages/characters/" + characterPageRoutes[name] + ".html" : "#characters"])
 ];
 
 const searchDialog = document.querySelector("#search-dialog");
@@ -133,19 +138,7 @@ function renderResults(query = "") {
 renderResults();
 searchInput.addEventListener("input", event => renderResults(event.target.value));
 
-document.querySelectorAll(".dossier").forEach(button => {
-  button.addEventListener("click", () => {
-    const profile = profiles[button.dataset.topic];
-    if (!profile) return;
-    document.querySelector("#topic-title").textContent = button.dataset.topic;
-    document.querySelector("#topic-meta").textContent = profile.meta;
-    document.querySelector("#topic-copy").textContent = profile.copy;
-    const source = document.querySelector("#topic-source");
-    source.href = profile.source;
-    source.hidden = false;
-    topicDialog.showModal();
-  });
-});
+
 
 document.querySelectorAll('a[href^="#"]').forEach(link => {
   link.addEventListener("click", () => {
