@@ -1,1 +1,162 @@
-const searchIndex=[["The Dark Forest","A fictional theory of cosmic sociology and strategic silence.","#article-dark-forest"],["Sophons","Advanced fictional particles used for surveillance and interference.","#article-sophon"],["The Three-Body Problem","The classical mechanics problem of three mutually gravitating bodies.","#article-threebody"],["Wallfacer Project","A strategy built around private plans and opaque intentions.","#article-wallfacer"],["Netflix adaptation","The 2024 international live-action series.","#adaptation-netflix"],["Tencent adaptation","The 2023 Chinese live-action series.","#adaptation-tencent"],["Animation","The Chinese animated adaptation.","#adaptation-animation"],["Ye Wenjie","A pivotal character connected to the Red Coast installation.","#characters"],["Jin Cheng","A central scientist in the Netflix adaptation.","#characters"],["Timeline","A high-level chronology of the story.","#timeline"]];const searchDialog=document.querySelector("#search-dialog"),searchInput=document.querySelector("#site-search"),results=document.querySelector("#search-results");document.querySelector("#search-open").addEventListener("click",()=>{searchDialog.showModal();searchInput.focus()});document.querySelector("#menu-toggle").addEventListener("click",()=>document.querySelector(".main-nav").classList.toggle("open"));document.querySelectorAll(".main-nav a").forEach(a=>a.addEventListener("click",()=>document.querySelector(".main-nav").classList.remove("open")));function renderResults(query=""){const q=query.trim().toLowerCase(),matches=searchIndex.filter(item=>!q||(item[0]+" "+item[1]).toLowerCase().includes(q));results.innerHTML=matches.length?matches.map(item=>'<a href="'+item[2]+'"><strong>'+item[0]+'</strong><br><small>'+item[1]+'</small></a>').join(""):'<p class="micro-note">No entries found. Try another term.</p>';results.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>searchDialog.close()))}renderResults();searchInput.addEventListener("input",e=>renderResults(e.target.value));document.querySelectorAll(".dossier").forEach(button=>button.addEventListener("click",()=>{document.querySelector("#topic-title").textContent=button.dataset.topic;document.querySelector("#topic-dialog").showModal()}));document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener("click",()=>{const nav=document.querySelector(".main-nav");if(nav.classList.contains("open"))nav.classList.remove("open")}));document.querySelectorAll("img").forEach(img=>img.addEventListener("error",()=>{img.style.opacity=".15";img.alt=img.alt+" (image unavailable)"}));
+const netflixSource = "https://www.netflix.com/tudum/articles/3-body-problem-cast-guide";
+const tencentSource = "https://www.youtube.com/watch?v=EmXwuRkJ5DI";
+
+const profiles = {
+  "Ye Wenjie": {
+    meta: "NETFLIX 2024 + TENCENT 2023 · ASTROPHYSICIST",
+    copy: "A gifted astrophysicist whose experiences during China’s Cultural Revolution shape a decision at the Red Coast installation. The consequences of that choice reach far beyond her own lifetime. Both live-action adaptations tell this part of the story, but they cast and frame the character differently.",
+    source: netflixSource
+  },
+  "Wang Miao": {
+    meta: "TENCENT 2023 · NANOMATERIALS SCIENTIST",
+    copy: "A nanomaterials researcher drawn into the investigation after scientists begin dying and the foundations of physics appear to behave impossibly. His work brings him into contact with the Science Frontiers organisation and the mysterious Three-Body game.",
+    source: tencentSource
+  },
+  "Shi Qiang": {
+    meta: "TENCENT 2023 · POLICE OFFICER",
+    copy: "A blunt, resourceful police officer who brings Wang Miao into the investigation. Shi Qiang relies on practical judgement and human behaviour where the scientists are tempted to see only abstract puzzles. Netflix’s Da Shi is the counterpart of this source character in a separate adaptation.",
+    source: tencentSource
+  },
+  "Jin Cheng": {
+    meta: "NETFLIX 2024 · THEORETICAL PHYSICIST · OXFORD FIVE",
+    copy: "A brilliant theoretical physicist and one of the Oxford Five. Jin is driven by curiosity about fundamental questions, and her search for answers draws her into the unfolding crisis. She is a Netflix-created adaptation character rather than a one-to-one screen version of a single novel character.",
+    source: netflixSource
+  },
+  "Auggie Salazar": {
+    meta: "NETFLIX 2024 · NANOTECHNOLOGY PIONEER · OXFORD FIVE",
+    copy: "A leading nanotechnology researcher and member of the Oxford Five. Auggie is focused on the consequences of scientific work in the real world, and she struggles with the moral cost of what her expertise makes possible.",
+    source: netflixSource
+  },
+  "Da Shi": {
+    meta: "NETFLIX 2024 · FORMER INTELLIGENCE OFFICER",
+    copy: "Clarence 'Da' Shi is an unconventional former intelligence officer investigating a pattern of deaths in the scientific community. His street-level instincts and scepticism complement the scientists’ technical expertise. He is the Netflix adaptation’s counterpart to Shi Qiang.",
+    source: netflixSource
+  },
+  "Saul Durand": {
+    meta: "NETFLIX 2024 · PHYSICS RESEARCH ASSISTANT · OXFORD FIVE",
+    copy: "A gifted but unfocused physics researcher and member of the Oxford Five. Saul initially appears to be on the edge of the group’s ambitions, but the crisis places him in a position that demands more of him than he expects.",
+    source: netflixSource
+  },
+  "Will Downing": {
+    meta: "NETFLIX 2024 · PHYSICS TEACHER · OXFORD FIVE",
+    copy: "A former member of the Oxford Five who now teaches physics. Will’s personal circumstances and enduring connections to his friends give the cosmic crisis an intimate, human dimension.",
+    source: netflixSource
+  },
+  "Jack Rooney": {
+    meta: "NETFLIX 2024 · ENTREPRENEUR · OXFORD FIVE",
+    copy: "A blunt, outspoken member of the Oxford Five who turned his physics education into a successful snack business. His humour and appetite for life make him an unexpectedly grounding presence in the group.",
+    source: netflixSource
+  },
+  "Raj Varma": {
+    meta: "NETFLIX 2024 · NAVAL OFFICER",
+    copy: "A disciplined naval officer from a military family. Raj’s professional responsibilities place him inside humanity’s response to the threat, while his relationship with Jin creates a personal connection to the Oxford Five.",
+    source: netflixSource
+  },
+  "Thomas Wade": {
+    meta: "NETFLIX 2024 · INTELLIGENCE LEADER",
+    copy: "The forceful head of an elite intelligence operation. Wade thinks in terms of strategic outcomes and is willing to make severe choices in pursuit of humanity’s survival.",
+    source: netflixSource
+  },
+  "Mike Evans": {
+    meta: "NETFLIX 2024 · ENVIRONMENTALIST AND INDUSTRIALIST",
+    copy: "A wealthy environmentalist whose organisation becomes central to the story’s human response to the signal. The series presents both younger and older versions of Evans across its timelines.",
+    source: netflixSource
+  },
+  "Tatiana": {
+    meta: "NETFLIX 2024 · MEMBER OF EVANS’ ORGANISATION",
+    copy: "Raised within Mike Evans’ organisation, Tatiana is deeply committed to its mission and acts as one of its most direct agents in the outside world.",
+    source: netflixSource
+  },
+  "Sophon": {
+    meta: "NETFLIX 2024 · VIRTUAL-REALITY AVATAR",
+    copy: "A mysterious figure encountered inside the Three-Body virtual-reality experience. The name also has a distinct meaning in the wider science-fiction setting, so this entry refers specifically to the Netflix series’ on-screen presentation.",
+    source: netflixSource
+  }
+};
+
+const searchIndex = [
+  ["The Dark Forest","A fictional theory of cosmic sociology and strategic silence.","#article-dark-forest"],
+  ["Sophons","Advanced fictional particles used for surveillance and interference.","#article-sophon"],
+  ["The Three-Body Problem","The classical mechanics problem of three mutually gravitating bodies.","#article-threebody"],
+  ["Wallfacer Project","A strategy built around private plans and opaque intentions.","#article-wallfacer"],
+  ["Netflix adaptation","The 2024 international live-action series.","#adaptation-netflix"],
+  ["Tencent adaptation","The 2023 Chinese live-action series.","#adaptation-tencent"],
+  ["Animation","The Chinese animated adaptation.","#adaptation-animation"],
+  ["Timeline","A high-level chronology of the story.","#timeline"],
+  ...Object.entries(profiles).map(([name, profile]) => [name, profile.meta + " " + profile.copy, "#characters"])
+];
+
+const searchDialog = document.querySelector("#search-dialog");
+const searchInput = document.querySelector("#site-search");
+const results = document.querySelector("#search-results");
+const topicDialog = document.querySelector("#topic-dialog");
+
+document.querySelector("#search-open").addEventListener("click", () => {
+  searchDialog.showModal();
+  searchInput.focus();
+});
+
+document.querySelector("#menu-toggle").addEventListener("click", () => {
+  document.querySelector(".main-nav").classList.toggle("open");
+});
+
+document.querySelectorAll(".main-nav a").forEach(link => {
+  link.addEventListener("click", () => document.querySelector(".main-nav").classList.remove("open"));
+});
+
+function renderResults(query = "") {
+  const q = query.trim().toLowerCase();
+  const matches = searchIndex.filter(item => !q || (item[0] + " " + item[1]).toLowerCase().includes(q));
+  results.replaceChildren();
+
+  if (!matches.length) {
+    const empty = document.createElement("p");
+    empty.className = "micro-note";
+    empty.textContent = "No entries found. Try another term.";
+    results.append(empty);
+    return;
+  }
+
+  matches.forEach(item => {
+    const link = document.createElement("a");
+    link.href = item[2];
+    const title = document.createElement("strong");
+    title.textContent = item[0];
+    const description = document.createElement("small");
+    description.textContent = item[1];
+    link.append(title, document.createElement("br"), description);
+    link.addEventListener("click", () => searchDialog.close());
+    results.append(link);
+  });
+}
+
+renderResults();
+searchInput.addEventListener("input", event => renderResults(event.target.value));
+
+document.querySelectorAll(".dossier").forEach(button => {
+  button.addEventListener("click", () => {
+    const profile = profiles[button.dataset.topic];
+    if (!profile) return;
+    document.querySelector("#topic-title").textContent = button.dataset.topic;
+    document.querySelector("#topic-meta").textContent = profile.meta;
+    document.querySelector("#topic-copy").textContent = profile.copy;
+    const source = document.querySelector("#topic-source");
+    source.href = profile.source;
+    source.hidden = false;
+    topicDialog.showModal();
+  });
+});
+
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener("click", () => {
+    const nav = document.querySelector(".main-nav");
+    if (nav.classList.contains("open")) nav.classList.remove("open");
+  });
+});
+
+document.querySelectorAll("img").forEach(img => {
+  img.addEventListener("error", () => {
+    img.style.opacity = ".15";
+    img.alt = img.alt + " (image unavailable)";
+  });
+});
