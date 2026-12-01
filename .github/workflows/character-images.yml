@@ -2,12 +2,14 @@ name: Build local character image library
 on:
   push:
     branches:
-      - fix/local-character-image-library
-      - fix/complete-character-portraits
+      - fix/orbit-map-final
     paths:
       - 'assets/characters/manifest.json'
       - 'scripts/download-character-images.py'
       - '.github/workflows/character-images.yml'
+concurrency:
+  group: character-images-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
