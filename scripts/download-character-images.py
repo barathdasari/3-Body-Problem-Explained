@@ -1,4 +1,4 @@
-import json, pathlib, urllib.request, sys
+import json, pathlib, urllib.request, urllib.parse, sys
 root=pathlib.Path(".")
 items=json.loads((root/"assets/characters/manifest.json").read_text(encoding="utf-8"))
 out=root/"assets/characters"
@@ -6,7 +6,9 @@ out.mkdir(parents=True,exist_ok=True)
 ok=[]; failed=[]
 for item in items:
     path=out/item["file"]
-    req=urllib.request.Request(item["url"],headers={"User-Agent":"Mozilla/5.0 (compatible; ThreeBodyFanArchive/1.0)","Referer":"https://www.google.com/"})
+    host=urllib.parse.urlparse(item["url"]).netloc.lower()
+    referer="https://www.bilibili.com/" if ("hdslb.com" in host or "bstarstatic.com" in host) else ("https://moegirl.uk/" if "moegirl.uk" in host else "https://www.google.com/")
+    req=urllib.request.Request(item["url"],headers={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36","Referer":referer,"Accept":"image/avif,image/webp,image/apng,image/*,*/*;q=0.8"})
     try:
         with urllib.request.urlopen(req,timeout=35) as response:
             data=response.read()
