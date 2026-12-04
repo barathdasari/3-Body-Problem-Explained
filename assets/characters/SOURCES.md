@@ -26,3 +26,21 @@ Editorial reference images for the Three-Body Problem fan archive. Images remain
 - **Luo Ji** — Bilibili Animation 2022: iNews · Bilibili animation character still; [original image](https://p1-tt.byteimg.com/origin/tos-cn-i-qvj2lq49k0/27fa7504754c4323bb8a9ba9feaf8f5f.jpg). Status: Downloaded.
 - **Ding Yi** — Bilibili Animation 2022: Bilibili official promotional still; [original image](https://i0.hdslb.com/bfs/archive/5720cd763f2ab27c455bee1b697e40bc89770089.png). Status: Downloaded.
 - **Zhang Beihai** — Bilibili Animation 2022: Bilibili TV still; [original image](https://pic.bstarstatic.com/ugc/585bc0ca0ddd0642d8ba281b8326d1de.jpg). Status: Downloaded.
+
+## Orbit-map image additions (December 2026)
+
+These remotely hosted adaptation-specific stills are used in the orbit map. The originating publisher or rights holder retains ownership; this list documents provenance, not ownership.
+
+- **Netflix — Vera Ye:** Netflix Tudum, Vedette Lim in the reflective chamber: https://dnm.nflximg.net/api/v6/2DuQlx0fM4wd1nzqm5BFBi6ILa8/AAAAQZxfg7ol53jU_BDdfF7sIk5MrYXVZ3Qoz4UEl7JyENJlzEUyVhi9RoyKh7yuy1kjSJzvD1Xpkc8bfFArH5dVbb1VD5OTezLGert93Q8KGrzmuReWiF4oiSdPSD1i2homUNNf4IICa74Fy01t8ez2HmxQ.jpg?r=46a
+- **Netflix — Mike Evans:** Men’s Health, Jonathan Pryce as Mike Evans: https://hips.hearstapps.com/hmg-prod/images/3-body-problem-netflix-65f9d38ff2e23.jpeg
+- **Netflix — Follower:** TechTudo, Follower (Eve Ridley): https://s2-techtudo.glbimg.com/44paxePAp_Z_pWjFuXo6lZfHfsI%3D/0x0%3A1600x1067/1000x0/smart/filters%3Astrip_icc%28%29/i.s3.glbimg.com/v1/AUTH_08fbf48bc0524877943fe86e43087e7a/internal_photos/bs/2024/X/i/uBLuTkTBu4XEBiCT9umw/follower2.jpg
+- **Netflix — Ye Zhetai:** Dong-A Ilbo via Daum, Cultural Revolution scene: https://img2.daumcdn.net/thumb/R658x0.q70/?fname=https%3A%2F%2Ft1.daumcdn.net%2Fnews%2F202404%2F01%2Fdonga%2F20240401170028534nkvz.jpg
+- **Tencent — Yang Weining:** TVmao character still: https://pix2.tvzhe.com/thumb/character/462/386/405x540.jpg
+- **Tencent — Ye Zhetai:** Baike character still: https://p3-sdbk2-media.byteimg.com/tos-cn-i-xv4ileqgde/5f6ac18ff0db4f498741101acadec4ac~tplv-xv4ileqgde-resize-w%3A1440.image
+- **Bilibili animation — Wang Miao:** IMDb image from 2022 animated series: https://m.media-amazon.com/images/M/MV5BZTZhYTJmYjQtZjBjMy00YWVkLWE2MzQtN2VkNzU2YmM1Zjc3XkEyXkFqcGc%40._V1_.jpg
+- **Bilibili animation — Ye Wenjie:** The Paper animation still: https://imagecloud.thepaper.cn/thepaper/image/229/117/3.jpg
+- **Bilibili animation — Ding Yi:** Bilibili still: https://i0.hdslb.com/bfs/archive/5720cd763f2ab27c455bee1b697e40bc89770089.png
+- **Bilibili animation — Zhuang Yan:** 3DM animation still: https://img.3dmgame.com/uploads/images/news/20230117/1673921767_513198.jpg
+- **Bilibili animation — Elena:** Three-Body Wiki animation still: https://huiji-thumb.huijistatic.com/santi/uploads/thumb/d/d7/%E5%9F%83%E7%8E%B2%E5%A8%9C.JPG/640px-%E5%9F%83%E7%8E%B2%E5%A8%9C.JPG
+
+Some supporting entries still lack individually verified portraits. They remain initials rather than being assigned an unrelated image.
