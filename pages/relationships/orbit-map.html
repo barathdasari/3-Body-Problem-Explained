@@ -40,7 +40,21 @@
 .map-legend span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:7px}
 .map-note{border-left:2px solid var(--red);background:var(--panel);padding:14px 16px;margin-top:20px;color:var(--muted);font-size:11px;line-height:1.8}
 @media(max-width:850px){.orbit-stage{min-height:820px}.orbit-layout{grid-template-columns:1fr}.orbit-stage{min-height:820px}.orbit-detail{display:grid;grid-template-columns:130px 1fr;gap:0 15px;min-height:0}.detail-image{grid-row:1/5;height:150px}.detail-kicker{margin-top:4px}.orbit-detail h2{font-size:21px}.detail-connection{grid-column:1/-1;margin-top:12px}.detail-link{grid-column:1/-1}}
-@media(max-width:560px){.orbit-stage{min-height:900px}.orbit-node{width:82px}.orbit-node .portrait{width:46px;height:46px}.orbit-node .node-name{font-size:7px;padding:3px 4px;max-width:82px}.orbit-center{width:84px;height:84px;font-size:8px}.orbit-detail{grid-template-columns:95px 1fr;padding:12px;gap:0 11px}.detail-image{height:120px}.orbit-detail h2{font-size:18px}.orbit-detail p{font-size:11px}.detail-kicker{font-size:8px}.article-title{font-size:48px}}
+@media(max-width:560px){
+.article-wrap{width:92vw;max-width:none;padding-left:0;padding-right:0}
+.orbit-layout{display:grid;grid-template-columns:minmax(0,1fr);width:100%;gap:14px}
+.orbit-stage{width:100%;min-width:0;min-height:0;height:auto;overflow:hidden}
+.orbit-node{width:clamp(94px,30vw,120px)}
+.orbit-node .portrait{width:54px;height:54px;margin-bottom:8px}
+.orbit-node .node-name{font-size:8px;line-height:1.35;padding:5px 6px;max-width:112px}
+.orbit-center{width:78px;height:78px;font-size:7px;top:18px;left:50%;transform:translateX(-50%);z-index:2}
+.orbit-detail{grid-template-columns:95px minmax(0,1fr);padding:12px;gap:0 11px;min-width:0}
+.detail-image{height:120px}
+.orbit-detail h2{font-size:18px}
+.orbit-detail p{font-size:11px}
+.detail-kicker{font-size:8px}
+.article-title{font-size:48px}
+}
 </style><link rel="stylesheet" href="../../audio-player.css"></head>
 <body>
 <header class="article-top"><a class="article-brand" href="../../index.html">3<span>•</span> THREE-BODY EXPLAINED</a><nav><a href="../../index.html#universe">UNIVERSE</a><a href="../characters/ye-wenjie.html">CHARACTERS</a><a href="../guides/concepts.html">CONCEPTS</a><a href="../episodes/index.html">EPISODES</a></nav></header>
@@ -80,7 +94,7 @@
 const datasets={
 netflix:{center:"NETFLIX 2024",nodes:[
 {id:"vera",name:"Vera Ye",initials:"VY",x:50,y:18,link:"../characters/ye-wenjie.html",copy:"Vera is the Oxford scientist whose death becomes one of the first visible signs that something is profoundly wrong with the foundations of science. Her story connects the present-day investigation to the older Red Coast history.",relation:"OXFORD SCIENCE CIRCLE · HER DEATH SETS THE INVESTIGATION IN MOTION",image:""},
-{id:"ye",name:"Ye Wenjie",initials:"YW",x:22,y:36,link:"../characters/ye-wenjie.html",copy:"A former astrophysicist at Red Coast. Her response to a warning from beyond Earth becomes the decisive act behind the first-contact crisis.",relation:"RED COAST · FIRST CONTACT · ETO HISTORY",image:"../../assets/characters/netflix-ye-wenjie.jpeg"},
+{id:"ye",name:"Ye Wenjie",initials:"YW",x:22,y:36,link:"../characters/ye-wenjie.html",copy:"A former astrophysicist at Red Coast. Her response to a warning from beyond Earth becomes the decisive act behind the first-contact crisis.",relation:"RED COAST · FIRST CONTACT · ETO HISTORY",image:"../../assets/characters/netflix-ye-wenjie.jpg"},
 {id:"evans",name:"Mike Evans",initials:"ME",x:16,y:61,link:"#",copy:"A wealthy environmentalist whose relationship with Ye becomes central to the Earth-Trisolaris Organization and its beliefs about humanity.",relation:"ETO · IDEOLOGICAL ALLIANCE",image:""},
 {id:"jin",name:"Jin Cheng",initials:"JC",x:37,y:78,link:"../characters/jin-cheng.html",image:"../../assets/characters/netflix-jin-cheng.jpg",source:"Netflix Tudum · Jess Hong as Jin Cheng",copy:"A theoretical physicist and member of the Oxford Five. Jin approaches the unfolding crisis through scientific curiosity, loyalty and a willingness to understand the unfamiliar.",relation:"OXFORD FIVE · SCIENTIFIC INVESTIGATION"},
 {id:"auggie",name:"Auggie Salazar",initials:"AS",x:64,y:78,link:"../characters/auggie-salazar.html",image:"../../assets/characters/netflix-auggie-salazar.jpg",source:"GamesRadar+ · Eiza González as Auggie",copy:"A nanotechnology researcher whose work becomes strategically important. Her response to the crisis is shaped by the human cost of turning science into a weapon.",relation:"OXFORD FIVE · NANOFIBRE RESEARCH"},
@@ -177,14 +191,28 @@ function render(key){
  if(!datasets[key])return;
  active=key;const data=datasets[key];nodes.innerHTML="";
  const edgeLayer=document.getElementById("orbit-links");edgeLayer.innerHTML="";
- const count=data.nodes.length,perRing=8,ringCount=Math.ceil(count/perRing);
- const radii=[39,30,21],vertical=[42,33,23];
- data.nodes.forEach((n,i)=>{
-   const ring=Math.floor(i/perRing),first=ring*perRing,ringSize=Math.min(perRing,count-first),slot=i-first;
-   const angle=(-Math.PI/2)+(2*Math.PI*slot/ringSize)+(ring%2?Math.PI/ringSize:0);
-   n._x=50+Math.cos(angle)*radii[ring];
-   n._y=50+Math.sin(angle)*vertical[ring];
- });
+ const stage=document.querySelector(".orbit-stage");
+ const mobile=window.matchMedia("(max-width:560px)").matches;
+ const count=data.nodes.length;
+ if(mobile){
+   const columns=2,rows=Math.ceil(count/columns),rowHeight=132,topOffset=126,bottomOffset=38;
+   const stageHeight=topOffset+rows*rowHeight+bottomOffset;
+   stage.style.height=stageHeight+"px";stage.style.minHeight="0";
+   data.nodes.forEach((n,i)=>{
+     const row=Math.floor(i/columns),col=i%columns;
+     n._x=col===0?27:73;
+     n._y=((topOffset+row*rowHeight+42)/stageHeight)*100;
+   });
+ }else{
+   stage.style.height="";stage.style.minHeight="";
+   const perRing=8,radii=[39,30,21],vertical=[42,33,23];
+   data.nodes.forEach((n,i)=>{
+     const ring=Math.floor(i/perRing),first=ring*perRing,ringSize=Math.min(perRing,count-first),slot=i-first;
+     const angle=(-Math.PI/2)+(2*Math.PI*slot/ringSize)+(ring%2?Math.PI/ringSize:0);
+     n._x=50+Math.cos(angle)*radii[Math.min(ring,2)];
+     n._y=50+Math.sin(angle)*vertical[Math.min(ring,2)];
+   });
+ }
  const byId=new Map(data.nodes.map(n=>[n.id,n]));
  (connections[key]||[]).forEach(([a,b])=>{
    const na=byId.get(a),nb=byId.get(b);if(!na||!nb)return;
@@ -213,7 +241,7 @@ function render(key){
 }
 function choose(key,updateUrl=true){if(!datasets[key])key="netflix";if(updateUrl){const url=new URL(window.location.href);url.searchParams.set("adaptation",key);window.history.replaceState({}, "", url);}render(key);}
 tabs.forEach(t=>{t.addEventListener("click",()=>choose(t.dataset.adaptation));});
-window.addEventListener("popstate",()=>choose(new URL(window.location.href).searchParams.get("adaptation")||"netflix",false));
+window.addEventListener("popstate",()=>choose(new URL(window.location.href).searchParams.get("adaptation")||"netflix",false));\nlet resizeTimer;window.addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>render(active),120);});
 choose(new URL(window.location.href).searchParams.get("adaptation")||"netflix",false);
 })();
 </script><script defer src="../../audio-player.js"></script></body></html>
