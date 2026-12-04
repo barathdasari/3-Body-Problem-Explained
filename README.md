@@ -86,3 +86,13 @@ The site keeps the Netflix, Tencent and animated adaptations as separate continu
 
 - [Tencent 2023 full episode guide](pages/guides/tencent-season-1-explained.html): all 30 episodes with original paraphrased plot recaps and explanatory notes.
 - [Bilibili 2022 animation guide](pages/guides/animation-season-1.html): all 15 official episode titles with story recaps and explanations of the Wallfacer arc and science-fiction concepts.
+
+
+## Encyclopedia expansion
+The subject index now links to dedicated reference pages for:
+- [Organizations and factions](pages/archive/organizations.html), including the ETO, institutional response and the Wallfacer programme.
+- [Locations and installations](pages/archive/locations.html), including Red Coast, the Judgment Day, the Panama Canal and Trisolaris.
+- [Civilizations and species](pages/archive/civilizations.html), clarifying the San-Ti / Trisolaran naming distinction.
+- [Adaptation timelines](pages/archive/timelines.html), keeping Netflix, Tencent and Bilibili animation in separate chronologies.
+
+These pages are adaptation-aware editorial guides. They avoid treating the three screen versions as one continuous canon and mark uncertain or unshown details instead of filling gaps with speculation.
