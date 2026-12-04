@@ -241,7 +241,8 @@ function render(key){
 }
 function choose(key,updateUrl=true){if(!datasets[key])key="netflix";if(updateUrl){const url=new URL(window.location.href);url.searchParams.set("adaptation",key);window.history.replaceState({}, "", url);}render(key);}
 tabs.forEach(t=>{t.addEventListener("click",()=>choose(t.dataset.adaptation));});
-window.addEventListener("popstate",()=>choose(new URL(window.location.href).searchParams.get("adaptation")||"netflix",false));\nlet resizeTimer;window.addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>render(active),120);});
+window.addEventListener("popstate",()=>choose(new URL(window.location.href).searchParams.get("adaptation")||"netflix",false));
+let resizeTimer;window.addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>render(active),120);});
 choose(new URL(window.location.href).searchParams.get("adaptation")||"netflix",false);
 })();
 </script><script defer src="../../audio-player.js"></script></body></html>
