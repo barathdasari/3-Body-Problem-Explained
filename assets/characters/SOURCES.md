@@ -2,7 +2,7 @@
 
 Editorial reference images for the Three-Body Problem fan archive. Images remain the property of their respective rights holders; credits below identify the source, not a transfer of rights.
 
-- **Young and older Ye Wenjie** — Netflix 2024: Los Angeles Times; [original image](https://ca-times.brightspotcdn.com/dims4/default/a011b86/2147483647/strip/true/crop/3600x2374%2B0%2B0/resize/1200x791%21/quality/75/?url=https%3A%2F%2Fcalifornia-times-brightspot.s3.amazonaws.com%2F05%2Ff6%2Feb2cf26d4c8c8ed95f108cc87cdf%2F3bp-101-unit-08576rc-jpg-3bp-101-unit-08576rc.jpg). Status: Downloaded.
+- **Ye Wenjie** — Netflix 2024: user-supplied portrait; file stored as `netflix-ye-wenjie.jpg`.
 - **Jin Cheng** — Netflix 2024: Netflix Tudum; [original image](https://dnm.nflximg.net/api/v6/2DuQlx0fM4wd1nzqm5BFBi6ILa8/AAAAQRzL1USwV_WPGVLpl2u5RTjS-aqZ_v5GR6EKeODxn6Y2erPaCvQl27v7n7xQ8sP2V0269z323D-SLpJAlz17MwyUe5ee7ZHy_BGqfxinIH8WXuzrEVCdLfomtbCQJn7g29kSJCsrROjA_YohN60o8H8U.jpg?r=b2c). Status: Downloaded.
 - **Auggie Salazar** — Netflix 2024: GamesRadar+; [original image](https://cdn.mos.cms.futurecdn.net/v2/t%3A0%2Cl%3A419%2Ccw%3A1081%2Cch%3A1081%2Cq%3A80%2Cw%3A1081/xLZno8xRboQrqB9dhiBeBC.jpg). Status: Downloaded.
 - **Da Shi** — Netflix 2024: Netflix Tudum; [original image](https://dnm.nflximg.net/api/v6/2DuQlx0fM4wd1nzqm5BFBi6ILa8/AAAAQUf3aVRZKWaBrTOjqItfcHdpwq_041bXh5SXNEz6qIUenV_4UCjvB3pITZCx4cVHkmxKKYFuYqzxu-jnUf5MZgZq-OB6pNB4dJ19H2I8Ptixz5D0nWsYR5zM7O6ELNoBkxdylRRt_9lygzVfAPdn9MaK.jpg?r=6ff). Status: Downloaded.

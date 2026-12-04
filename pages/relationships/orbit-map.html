@@ -41,7 +41,7 @@
 .map-note{border-left:2px solid var(--red);background:var(--panel);padding:14px 16px;margin-top:20px;color:var(--muted);font-size:11px;line-height:1.8}
 @media(max-width:850px){.orbit-stage{min-height:980px}.orbit-layout{grid-template-columns:1fr}.orbit-stage{min-height:620px}.orbit-detail{display:grid;grid-template-columns:130px 1fr;gap:0 15px;min-height:0}.detail-image{grid-row:1/5;height:150px}.detail-kicker{margin-top:4px}.orbit-detail h2{font-size:21px}.detail-connection{grid-column:1/-1;margin-top:12px}.detail-link{grid-column:1/-1}}
 @media(max-width:560px){.orbit-stage{min-height:1180px}.orbit-node{width:70px}.orbit-node .portrait{width:48px;height:48px}.orbit-node .node-name{font-size:7px;padding:3px 5px}.orbit-center{width:84px;height:84px;font-size:8px}.orbit-detail{grid-template-columns:95px 1fr;padding:12px;gap:0 11px}.detail-image{height:120px}.orbit-detail h2{font-size:18px}.orbit-detail p{font-size:11px}.detail-kicker{font-size:8px}.article-title{font-size:48px}}
-</style></head>
+</style><link rel="stylesheet" href="../../audio-player.css"></head>
 <body>
 <header class="article-top"><a class="article-brand" href="../../index.html">3<span>•</span> THREE-BODY EXPLAINED</a><nav><a href="../../index.html#universe">UNIVERSE</a><a href="../characters/ye-wenjie.html">CHARACTERS</a><a href="../guides/concepts.html">CONCEPTS</a><a href="../episodes/index.html">EPISODES</a></nav></header>
 <main class="article-wrap">
@@ -180,4 +180,4 @@ tabs.forEach(t=>{t.addEventListener("click",()=>choose(t.dataset.adaptation));})
 window.addEventListener("popstate",()=>choose(new URL(window.location.href).searchParams.get("adaptation")||"netflix",false));
 choose(new URL(window.location.href).searchParams.get("adaptation")||"netflix",false);
 })();
-</script></body></html>
+</script><script defer src="../../audio-player.js"></script></body></html>
