@@ -154,6 +154,15 @@ document.addEventListener("click", event => {
 
 document.querySelectorAll("img").forEach(img => {
   img.addEventListener("error", () => {
+    if (img.classList.contains("dossier-photo")) {
+      const fallback = document.createElement("span");
+      fallback.className = "image-fallback dossier-photo-fallback";
+      fallback.textContent = "PORTRAIT TEMPORARILY UNAVAILABLE";
+      fallback.setAttribute("role", "img");
+      fallback.setAttribute("aria-label", img.alt + " — portrait temporarily unavailable");
+      img.replaceWith(fallback);
+      return;
+    }
     img.classList.add("image-unavailable");
     img.alt = img.alt + " — image could not load; see the credited source link where provided.";
   });
